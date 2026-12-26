@@ -142,7 +142,7 @@ dialog::backdrop{background:#020c10d9;animation:fade .3s}@keyframes fade{from{op
 .how{font-weight:700;margin-bottom:12px}
 .bulbs{display:flex;gap:0;margin-bottom:20px;height:24px;border-top:3px solid #3d7a6d;border-radius:3px;justify-content:space-around}
 .bulbs i{width:13px;height:18px;border-radius:5px 5px 50% 50%/4px 4px 70% 70%;background:#24525a;border-top:4px solid #10262b;transition:background .3s,box-shadow .3s}
-.bulbs i.y{background:#7ff0b8;box-shadow:0 3px 13px #62f0ad}.bulbs i.n{background:#ff7088;box-shadow:0 3px 13px #ff5f77}
+.bulbs i.a{background:#ffd27a;box-shadow:0 3px 13px #ffc45f}.bulbs i.y{background:#7ff0b8;box-shadow:0 3px 13px #62f0ad}.bulbs i.n{background:#ff7088;box-shadow:0 3px 13px #ff5f77}
 .text{background:var(--raise);border-radius:18px;padding:16px 20px;margin-bottom:20px}
 .text p+p{margin-top:10px}
 .q{padding:16px 0;border-top:1px solid var(--line)}
@@ -161,6 +161,9 @@ button.o:active:not(:disabled){transform:scale(.96)}
 .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px clamp(10px,3vw,28px)}
 .pairs>div{display:grid;gap:9px;align-content:start}
 .pairs .o{width:100%;min-height:58px;padding-inline:13px}
+.pairs .o{position:relative}.pairs .o[data-m]{padding-right:46px;background:#1d4b55;border-color:var(--glow)}
+.pairs .o[data-m]::after{content:attr(data-m);position:absolute;right:9px;top:50%;translate:0 -50%;width:28px;height:28px;border-radius:50%;background:var(--glow);color:#3a2203;font:800 16px/31px var(--disp);text-align:center}
+.pairs .o.ok{background:var(--okbg);border-color:var(--ok)}.pairs .o.no{background:var(--nobg);border-color:var(--no);text-decoration:none}
 .pairs small{display:block;font-size:14px;font-weight:600;color:var(--ink)}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .fill{line-height:2.5}
@@ -203,6 +206,7 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
  #yard{margin-top:-112px}
  #task.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:34px;align-content:start}
  #task.two>.how,#task.two>.bulbs,#task.two>#res{grid-column:1/-1}
+ #task.two>.chk{grid-column:2}
  #task.two>.text{grid-column:1;grid-row:3/span 4;align-self:start;position:sticky;top:0;font-size:17px}
  #task.two>.q{grid-column:2}
 }
@@ -273,7 +277,7 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   </section>
   <section id="teach" lang="uk">
     <h2>Для вчителя</h2>
-    <p>Кожні дверцята займають приблизно 4–8 хвилин, а письмові завдання 10–12. Відповіді перевіряються одразу, з коротким поясненням; у словникових завданнях після правильної пари з'являється переклад. Прогрес зберігається в цьому браузері. Ось три готові маршрути:</p>
+    <p>Кожні дверцята займають приблизно 4–8 хвилин, а письмові завдання 10–12. Правильні відповіді, пояснення й переклад з'являються лише тоді, коли учень виконає все завдання й натисне «Check my answers». Прогрес зберігається в цьому браузері. Ось три готові маршрути:</p>
     <div id="routes"></div>
     <details><summary>Що за кожними дверцятами</summary><ol id="list" lang="en"></ol></details>
   </section>
@@ -354,7 +358,7 @@ const fir=(x,y,k,f,s)=>`<g transform="translate(${x} ${y}) scale(${k})"><path fi
 /* ---------- content ---------- */
 const MSG='MAY THE NEW YEAR BRING YOU JOY',L=[...MSG.replace(/ /g,'')];
 const T=[
-{t:'Festive collocations',k:'Vocabulary',h:0,m:4,s:'I wrap, I sing, I collocate. Do these words belong together?',how:'Tap a verb, then the words that go with it.',type:'match',
+{t:'Festive collocations',k:'Vocabulary',h:0,m:4,s:'I wrap, I sing, I collocate. Do these words belong together?',how:'Tap a verb, then the words that go with it. Tap a pair again to undo it.',type:'match',
  p:[['exchange','gifts','обмінюватися подарунками'],['propose','a toast','виголосити тост'],['put up','the decorations','розвісити прикраси'],['set off','fireworks','запускати феєрверки'],['count down','to midnight','вести відлік до півночі'],['make','a resolution','дати собі обіцянку']]},
 {t:'This time next week',k:'Grammar: future forms',h:4,m:4,s:'I plan my flights a year ahead, so I need every future tense there is.',how:'Choose the best future form.',type:'quiz',
  q:[['By midnight on 31 December, the elves ___ over two million toys.',['will have wrapped','will be wrapping','are wrapping'],'“By midnight” sets a deadline, so we use the future perfect.'],
@@ -366,7 +370,7 @@ const T=[
  u:['What stands out is…','It all started when…','I used to…, but these days…','Looking back,…','It turned out that…']},
 {t:'Resolutions that stick',k:'Vocabulary: phrasal verbs',h:3,m:4,s:'Last year I took up yoga. Then I gave it up. This year will be different!',how:'Match each phrasal verb with its meaning.',type:'match',
  p:[['take up','start a new hobby','почати займатися чимось'],['give up','stop a habit for good','кинути, відмовитися'],['cut down on','have or do less of something','скоротити, зменшити'],['stick to','continue, even when it is hard','дотримуватися'],['put off','delay until later','відкладати'],['look back on','think about the past','згадувати минуле']]},
-{t:"Figgy's messy postcard",k:'Grammar: error hunt',h:2,m:5,s:'I wrote five sentences in a hurry. There is one mistake in each. Oops!',how:'Tap the word that is wrong. You have one try per sentence.',type:'hunt',
+{t:"Figgy's messy postcard",k:'Grammar: error hunt',h:2,m:5,s:'I wrote five sentences in a hurry. There is one mistake in each. Oops!',how:'Tap the word that is wrong in each sentence.',type:'hunt',
  q:[['I am looking forward to see you at the party.',['see'],'looking forward to <b>seeing</b> you: here “to” is a preposition, so an -ing form follows.'],
  ["We were so exciting that we couldn't sleep.",['exciting'],'so <b>excited</b>: -ed for how people feel, -ing for what causes the feeling.'],
  ["If I would have more time, I'd bake a gingerbread house.",['would','have'],'If I <b>had</b> more time: no “would” in this if-clause.'],
@@ -395,7 +399,7 @@ const T=[
 {t:'Would you rather…?',k:'Speaking',h:2,m:7,s:"No sitting on the fence! Pick a side and defend it.",how:'Choose one option, give two reasons, then try to change your partner\'s mind.',type:'talk',
  c:['Would you rather spend New Year\'s Eve with fifty strangers or completely alone?','Would you rather be given one expensive present or twenty tiny ones?','Would you rather live where it is always winter or where it never snows?','Would you rather know everything that will happen next year or nothing at all?','Would you rather cook for twenty guests or clean up after them?'],
  u:["I'd much rather… than…","I'd go for… without hesitation",'The downside would be…','Fair point, but…',"You've almost convinced me"]},
-{t:'A voicemail from Juniper',k:'Listening',h:1,m:6,s:"You have one new message. I may have been talking rather fast…",how:'Listen twice, then answer. If there is no sound, open the text and have somebody read it aloud.',type:'quiz',
+{t:'A voicemail from Juniper',k:'Listening',h:1,m:6,s:"You have one new message. I may have been talking rather fast…",how:'Listen twice, then answer. The text appears after you check your answers.',type:'quiz',
  a:"Hi, it's Juniper from the wrapping department. I know the rehearsal was supposed to start at half past six, but Dasher's train has been delayed, so we've pushed it back to quarter past seven. Could you pick up some ribbon on your way? Don't bother with paper, we've got tons of it. Oh, and dress warmly. The heating broke down this morning, and although they've promised to fix it by tonight, I wouldn't count on it. See you there!",
  q:[['What time does the rehearsal start now?',['7:15','6:30','7:45'],'“Pushed it back to quarter past seven”: push back = move to a later time.'],
  ['What should you bring?',['ribbon','wrapping paper','ribbon and paper'],"“Don't bother with paper” = there is no need for it."],
@@ -550,55 +554,59 @@ const finish=(ratio,line)=>{
  if(!left.length&&was<24&&!play)row.firstChild.focus();
 };
 const score=(a,b)=>`${Number.isInteger(a)?a:a.toFixed(1)} out of ${b}.`+(a===b?' Perfect!':a/b>=.6?' Well done!':' Have another go when you are ready.');
+/* Nothing is marked until every question in the task has an answer and the learner checks. */
+const dot=(i,on)=>{const b=dlg.querySelectorAll('.bulbs i')[i];if(b)b.className=on?'a':''};
+const checker=(box,left,run)=>{
+ const w=el(`<div class="row chk">${kb('btn','Check my answers')}<span role="status"></span></div>`),c=w.firstElementChild,t=w.lastElementChild;
+ const up=()=>{const n=left();c.disabled=n>0;t.textContent=n?`${n} still to answer`:'You can still change your answers.'};
+ c.onclick=()=>{w.remove();run()};box.append(w);up();return up};
+const choose=(d,box,html,mark,after)=>{
+ const rows=[];let up;
+ d.q.forEach((q,i)=>{const e=el(html(q,i)),row={e,bs:[...e.querySelectorAll('.o')],b:null};
+  row.bs.forEach(b=>b.onclick=()=>{row.b?.classList.remove('sel');row.bs.forEach(x=>x.setAttribute('aria-pressed',x===b));row.b=b;b.classList.add('sel');dot(i,true);up()});rows.push(row);box.append(e)});
+ up=checker(box,()=>rows.filter(x=>!x.b).length,()=>{let ok=0;rows.forEach(({e,bs,b},i)=>{bs.forEach(x=>{x.disabled=true;x.classList.remove('sel')});const [g,t,why]=mark(d.q[i],bs,b);if(g)ok++;lit(g);e.append(el(`<p class="why ${g?'':'bad'}"><b>${t}</b> <span>${why}</span></p>`))});after?.();finish(ok/rows.length,score(ok,rows.length))})};
 const TYPES={
  quiz(d,box){
-  let left=d.q.length,ok=0;
   if(d.x)box.append(el(`<div class="text">${d.x.map(p=>`<p>${p}</p>`).join('')}</div>`));
+  let script=null;
   if(d.a){
-   const b=el(`<div class="text"><div class="row" style="margin:0"><button class="btn" id="play">Play the message</button><button class="btn alt" id="show" aria-expanded="false">Show the text</button></div><p hidden style="margin-top:12px">${d.a}</p></div>`),p=b.querySelector('p');
-   const show=v=>{p.hidden=!v;b.querySelector('#show').textContent=v?'Hide the text':'Show the text';b.querySelector('#show').setAttribute('aria-expanded',v)};
-   b.querySelector('#show').onclick=()=>show(p.hidden);
-   b.querySelector('#play').onclick=()=>{const y=window.speechSynthesis;if(!y||!window.SpeechSynthesisUtterance){show(true);return}
-    y.cancel();const u=new SpeechSynthesisUtterance(d.a);u.lang='en-GB';u.rate=.95;const v=y.getVoices().filter(v=>/^en/i.test(v.lang));u.voice=v.find(v=>/GB/i.test(v.lang))||v[0]||null;
-    let on=false;u.onstart=()=>on=true;u.onerror=e=>{if(!/cancel|interrupt/.test(e.error))show(true)};y.speak(u);setTimeout(()=>{if(!on&&dlg.open&&!y.speaking)show(true)},2500)};
-   box.append(b)}
-  d.q.forEach(([q,o,why],i)=>{
-   const e=el(`<div class="q"><p>${q.replace('___','<span aria-label="gap">_____</span>')}</p><div class="opts ch">${mix(o,P.n*10+i).map(t=>kb('o',t)).join('')}</div></div>`);
-   const bs=[...e.querySelectorAll('.o')];
-   bs.forEach(b=>b.onclick=()=>{const good=b.textContent===el(`<i>${o[0]}</i>`).textContent;bs.forEach(x=>{x.disabled=true;if(x.textContent===el(`<i>${o[0]}</i>`).textContent)x.classList.add('ok')});lit(good);if(good)ok++;else b.classList.add('no');
-    e.append(el(`<p class="why ${good?'':'bad'}"><b>${good?'Correct.':'Not quite.'}</b> ${why}</p>`));if(!--left)finish(ok/d.q.length,score(ok,d.q.length))});
-   box.append(e)})},
- match(d,box){
-  let a=null,b=null,left=d.p.length,miss=0;
-  const N=d.p.length,e=el(`<div class="pairs"><div>${d.p.map((p,i)=>kb('o',p[0],`data-l="${i}"`)).join('')}</div><div>${mix(d.p.map((p,i)=>i),P.n+3).map(i=>kb('o',d.p[i][1],`data-r="${i}"`)).join('')}</div></div>`);
-  const pick=(x,side)=>{const cur=side?b:a;cur?.classList.remove('sel');if(cur===x){side?b=null:a=null;return}x.classList.add('sel');side?b=x:a=x;
-   if(!a||!b)return;const p=a,q=b;a=b=null;p.classList.remove('sel');q.classList.remove('sel');
-   if(p.dataset.l===q.dataset.r){[p,q].forEach(z=>{z.disabled=true;z.classList.add('ok')});lit(1);p.append(el(`<small lang="uk">${d.p[p.dataset.l][2]}</small>`));if(!--left)finish(Math.max(0,N-miss)/N,miss?`All matched, with ${miss} wrong ${miss===1?'try':'tries'} on the way.`:'All matched at the first try. Perfect!')}
-   else{miss++;[p,q].forEach(z=>{z.classList.remove('shake');void z.offsetWidth;z.classList.add('shake')})}};
-  e.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>pick(x,0));e.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>pick(x,1));box.append(e)},
- fill(d,box){
-  d.q.forEach(([cue,s],i)=>{let g='';const h=s.replace(/\[(.+?)\]/,(_,a)=>{g=a;return `<input id="f${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${i+1}" style="width:${Math.max(...a.split('|').map(x=>x.length))+5}ch">`});
-   const e=el(`<div class="q fill">${cue?`<span class="cue">${cue}</span>`:''}<span>${h}</span></div>`);e.querySelector('input').dataset.a=g;box.append(e)});
-  const c=el(kb('btn','Check my answers'));
-  c.onclick=()=>{let ok=0;box.querySelectorAll('.fill input').forEach(x=>{const a=x.dataset.a.split('|'),g=a.some(y=>norm(y)===norm(x.value));x.readOnly=true;x.classList.add(g?'ok':'no');x.setAttribute('aria-invalid',!g);lit(g);if(g)ok++;else x.after(el(`<em>${a[0]}</em>`))});c.remove();finish(ok/d.q.length,score(ok,d.q.length))};
-  box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.fill input')){const a=[...box.querySelectorAll('.fill input')],n=a[a.indexOf(e.target)+1];n?n.focus():c.isConnected&&c.focus()}});
-  box.append(c)},
- order(d,box){
-  let left=d.q.length,ok=0;
-  d.q.forEach((ans,i)=>{
-   const w=ans[0].split(' '),e=el(`<div class="q"><div class="line" aria-label="Your sentence"></div><div class="opts">${mix(w,P.n*5+i).map(t=>kb('o',t)).join('')}</div><div class="row"><button class="btn alt" data-k data-show>Show the answer</button></div></div>`);
-   const line=e.children[0],pool=e.children[1],sh=e.querySelector('[data-show]');let tries=0,note=null;
-   const end=(p,t)=>{ok+=p;lit(p);[...e.querySelectorAll('.o')].forEach(x=>{x.disabled=true});note?.remove();sh.parentNode.remove();e.append(el(`<p class="why ${p?'':'bad'}"><b>${t}</b>${p?'':' '+ans[0]}</p>`));if(!--left)finish(ok/d.q.length,score(ok,d.q.length))};
-   e.querySelectorAll('.o').forEach(b=>b.onclick=()=>{(b.parentNode===pool?line:pool).append(b);note?.remove();
-    if(pool.children.length)return;const s=[...line.children].map(x=>x.textContent).join(' ');
-    if(ans.includes(s)){[...line.children].forEach(x=>x.classList.add('ok'));end(tries?.5:1,'Correct.')}else{tries++;note=el('<p class="why bad" role="status"><b>Not quite.</b> Tap a word to take it back and try again.</p>');e.append(note)}});
-   sh.onclick=()=>end(0,'The answer:');box.append(e)})},
+   const b=el(`<div class="text"><div class="row" style="margin:0"><button class="btn" id="play">Play the message</button><span role="status"></span></div></div>`),say=t=>{b.querySelector('span').textContent=t};
+   const fail=()=>say("The message can't be played here. Ask your teacher to read it aloud.");
+   b.querySelector('#play').onclick=()=>{const y=window.speechSynthesis;if(!y||!window.SpeechSynthesisUtterance){fail();return}
+    y.cancel();say('');const u=new SpeechSynthesisUtterance(d.a);u.lang='en-GB';u.rate=.95;const v=y.getVoices().filter(v=>/^en/i.test(v.lang));u.voice=v.find(v=>/GB/i.test(v.lang))||v[0]||null;
+    let on=false;u.onstart=()=>on=true;u.onerror=e=>{if(!/cancel|interrupt/.test(e.error))fail()};y.speak(u);setTimeout(()=>{if(!on&&dlg.open&&!y.speaking)fail()},2500)};
+   script=()=>b.append(el(`<p style="margin-top:12px">${d.a}</p>`));box.append(b)}
+  const same=(b,t)=>b.textContent===el(`<i>${t}</i>`).textContent;
+  choose(d,box,([q,o],i)=>`<div class="q"><p>${q.replace('___','<span aria-label="gap">_____</span>')}</p><div class="opts ch">${mix(o,P.n*10+i).map(t=>kb('o',t)).join('')}</div></div>`,
+   ([q,o,why],bs,b)=>{const good=same(b,o[0]);b.classList.add('no');bs.find(x=>same(x,o[0])).className='o ok';return [good,good?'Correct.':'Not quite.',why]},()=>script?.())},
  hunt(d,box){
-  let left=d.q.length,ok=0;
-  d.q.forEach(([s,w,why])=>{
-   const e=el(`<div class="q"><div class="toks">${s.split(' ').map(t=>kb('o',t)).join('')}</div></div>`),bs=[...e.querySelectorAll('.o')],bare=t=>t.replace(/[.,!?]/g,'');
-   bs.forEach(b=>b.onclick=()=>{const g=w.includes(bare(b.textContent));bs.forEach(x=>{x.disabled=true;if(bare(x.textContent)===w[0])x.classList.add(g?'ok':'no')});lit(g);if(g){ok++;b.classList.add('ok')}e.append(el(`<p class="why ${g?'':'bad'}"><b>${g?'Well spotted.':'It was “'+w[0]+'”.'}</b> <span>${why}</span></p>`));if(!--left)finish(ok/d.q.length,score(ok,d.q.length))});
-   box.append(e)})},
+  const bare=t=>t.replace(/[.,!?]/g,'');
+  choose(d,box,([s])=>`<div class="q"><div class="toks">${s.split(' ').map(t=>kb('o',t)).join('')}</div></div>`,
+   ([s,w,why],bs,b)=>{const good=w.includes(bare(b.textContent));b.classList.add(good?'ok':'no');if(!good)bs.find(x=>bare(x.textContent)===w[0]).classList.add('ok');return [good,good?'Well spotted.':'It was “'+w[0]+'”.',why]})},
+ match(d,box){
+  const N=d.p.length,pair=Array(N).fill(null);let a=null,b=null;
+  const e=el(`<div class="pairs"><div>${d.p.map((p,i)=>kb('o',p[0],`data-l="${i}"`)).join('')}</div><div>${mix(d.p.map((p,i)=>i),P.n+3).map(i=>kb('o',d.p[i][1],`data-r="${i}"`)).join('')}</div></div>`);
+  const done=()=>pair.filter(Boolean).length;let up;
+  const pick=(x,side)=>{
+   if(x.dataset.m){const i=side?pair.indexOf(x):+x.dataset.l;delete pair[i].dataset.m;delete e.querySelector(`[data-l="${i}"]`).dataset.m;pair[i]=null}
+   const cur=side?b:a;cur?.classList.remove('sel');if(cur===x)x=null;x?.classList.add('sel');if(side)b=x;else a=x;
+   if(a&&b){const used=[...e.querySelectorAll('[data-l][data-m]')].map(z=>+z.dataset.m);let m=1;while(used.includes(m))m++;a.dataset.m=b.dataset.m=m;pair[a.dataset.l]=b;a.classList.remove('sel');b.classList.remove('sel');a=b=null}
+   for(let i=0;i<N;i++)dot(i,i<done());up()};
+  e.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>pick(x,0));e.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>pick(x,1));box.append(e);
+  up=checker(box,()=>N-done(),()=>{let ok=0;e.querySelectorAll('.o').forEach(x=>{x.disabled=true});d.p.forEach((p,i)=>{const g=pair[i].dataset.r===String(i),l=e.querySelector(`[data-l="${i}"]`);if(g)ok++;lit(g);l.classList.add(g?'ok':'no');pair[i].classList.add(g?'ok':'no');l.append(el(`<small>${g?'':p[1]+'<br>'}<span lang="uk">${p[2]}</span></small>`))});finish(ok/N,score(ok,N))})},
+ fill(d,box){
+  const key=[];
+  d.q.forEach(([cue,s],i)=>{const h=s.replace(/\[(.+?)\]/,(_,a)=>{key[i]=a.split('|');return `<input id="f${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${i+1}" style="width:${Math.max(...key[i].map(x=>x.length),12)+5}ch">`});
+   box.append(el(`<div class="q fill">${cue?`<span class="cue">${cue}</span>`:''}<span>${h}</span></div>`))});
+  const ins=[...box.querySelectorAll('.fill input')];
+  const up=checker(box,()=>ins.filter(x=>!x.value.trim()).length,()=>{let ok=0;ins.forEach((x,i)=>{const g=key[i].some(y=>norm(y)===norm(x.value));x.readOnly=true;x.classList.add(g?'ok':'no');x.setAttribute('aria-invalid',!g);lit(g);if(g)ok++;else x.after(el(`<em>${key[i][0]}</em>`))});finish(ok/ins.length,score(ok,ins.length))});
+  ins.forEach((x,i)=>{x.oninput=()=>{dot(i,!!x.value.trim());up()};x.onkeydown=e=>{if(e.key==='Enter')(ins[i+1]||box.querySelector('.chk button'))?.focus()}})},
+ order(d,box){
+  const rows=[];let up;
+  d.q.forEach((ans,i)=>{
+   const e=el(`<div class="q"><div class="line" aria-label="Your sentence"></div><div class="opts">${mix(ans[0].split(' '),P.n*5+i).map(t=>kb('o',t)).join('')}</div></div>`),[line,pool]=e.children;
+   e.querySelectorAll('.o').forEach(b=>b.onclick=()=>{(b.parentNode===pool?line:pool).append(b);dot(i,!pool.children.length);up()});rows.push([e,line,pool,ans]);box.append(e)});
+  up=checker(box,()=>rows.filter(r=>r[2].children.length).length,()=>{let ok=0;rows.forEach(([e,line,,ans])=>{const g=ans.includes([...line.children].map(x=>x.textContent).join(' '));[...line.children].forEach(x=>{x.disabled=true;if(g)x.classList.add('ok')});lit(g);if(g)ok++;e.append(el(`<p class="why ${g?'':'bad'}"><b>${g?'Correct.':'The answer:'}</b>${g?'':' '+ans[0]}</p>`))});finish(ok/rows.length,score(ok,rows.length))})},
  talk(d,box){
   let i=0,sec=60;
   const e=el(`<div><div class="card"><p></p><span></span></div><div class="row">${kb('btn','Next card')}<button class="btn alt" id="tm">Start 1 minute</button><span class="timer" role="timer">1:00</span></div><div class="say"><h3>Useful phrases</h3><ul>${d.u.map(u=>`<li>${u}</li>`).join('')}</ul></div><div class="row">${kb('btn alt',"We've finished talking")}</div></div>`);
@@ -609,7 +617,7 @@ const TYPES={
   next.onclick=()=>{i=(i+1)%d.c.length;draw()};
   done.onclick=()=>{stop();done.disabled=true;finish(1,'Great conversation!')};draw();box.append(e)},
  write(d,box){
-  const e=el(`<div><label for="w-${d.id}" style="font-weight:800">Your text</label><textarea id="w-${d.id}"></textarea><p id="wc" aria-live="polite"></p><div class="say"><h3>Try to use</h3><ul>${d.u.map(u=>`<li>${u[0]}</li>`).join('')}</ul></div><div class="row">${kb('btn',"I've finished writing")}<button class="btn alt" id="cp">Copy my text</button>${kb('btn alt','Show an example')}</div></div>`);
+  const e=el(`<div><label for="w-${d.id}" style="font-weight:800">Your text</label><textarea id="w-${d.id}"></textarea><p id="wc" aria-live="polite"></p><div class="say"><h3>Try to use</h3><ul>${d.u.map(u=>`<li>${u[0]}</li>`).join('')}</ul></div><div class="row">${kb('btn',"I've finished writing")}<button class="btn alt" id="cp">Copy my text</button>${kb('btn alt','Show an example','hidden')}</div></div>`);
   const ta=e.querySelector('textarea'),[done,ex]=e.querySelectorAll('[data-k]'),lis=[...e.querySelectorAll('li')],cp=e.querySelector('#cp');
   let n=0,used=0;
   const up=()=>{const v=ta.value.replace(/[’‘]/g,"'");n=(v.match(/[\p{L}\d][\p{L}\d'-]*/gu)||[]).length;used=0;d.u.forEach((u,i)=>{const g=new RegExp(u[1],'i').test(v);used+=g;lis[i].classList.toggle('got',g)});e.querySelector('#wc').textContent=`${n} ${n===1?'word':'words'}`;done.disabled=cp.disabled=!n};
@@ -617,7 +625,7 @@ const TYPES={
   cp.onclick=()=>{const say=t=>{cp.textContent=t;setTimeout(()=>cp.textContent='Copy my text',1800)};try{navigator.clipboard.writeText(ta.value).then(()=>say('Copied'),()=>{ta.select();say('Press Ctrl+C')})}catch(x){ta.select();say('Press Ctrl+C')}};
   ex.onclick=()=>{ex.disabled=true;e.append(el(`<div class="text" style="margin-top:16px"><p>${d.x}</p></div>`))};
   const min=d.id==='card'?50:80;
-  done.onclick=()=>{const g=(n>=min?1:0)+(used>=3?1:0);finish([.3,.7,1][g],g===2?'Lovely writing, with the phrases in place!':n<min?`${n} words so far. Aim for at least ${min}.`:'Good length. Try to fit in at least three of the phrases.')};
+  done.onclick=()=>{ex.hidden=false;const g=(n>=min?1:0)+(used>=3?1:0);finish([.3,.7,1][g],g===2?'Lovely writing, with the phrases in place!':n<min?`${n} words so far. Aim for at least ${min}.`:'Good length. Try to fit in at least three of the phrases.')};
   up();box.append(e)}
 };
 const quiet=()=>{clearInterval(tick);tick=0;try{speechSynthesis.cancel()}catch(e){}};
@@ -628,7 +636,7 @@ const open=(n,re)=>{
  const box=$('#task');dlg.classList.toggle('wide',!!d.x&&d.type==='quiz');box.classList.toggle('two',!!d.x&&d.type==='quiz');box.append(el(`<p class="how">${d.how}</p>`));if(d.q||d.p)box.append(el(`<div class="bulbs" aria-hidden="true">${'<i></i>'.repeat((d.q||d.p).length)}</div>`));TYPES[d.type](d,box);
  $('#cl').onclick=()=>dlg.close();
  const ks=[...box.querySelectorAll('[data-k]')];ks.forEach((b,i)=>b.dataset.k=i);
- if(re){play=true;Object.entries(P.val).forEach(([i,v])=>{const x=document.getElementById(i);if(x)x.value=v});P.log.forEach(k=>ks[k]?.click());play=false}
+ if(re){play=true;Object.entries(P.val).forEach(([i,v])=>{const x=document.getElementById(i);if(x){x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}))}});P.log.forEach(k=>ks[k]?.click());play=false}
  if(!dlg.open)dlg.showModal();box.scrollTop=0;
 };
 const finale=()=>{quiet();P={n:0,log:[],val:{}};
