@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elves' B2 advent calendar</title>
+<meta name="claude:search" content="A clickable English lesson at B2 level in the form of an advent calendar. On a snowy night a gingerbread house with 24 doors glows under the northern lights; behind each door is a short New Year task hosted by an animated elf or reindeer: vocabulary, grammar, reading, listening, speaking or writing. Finished doors earn stars and letters of a secret message. Dark theme. Teacher notes are in Ukrainian. Also: адвент-календар, англійська B2, новорічний урок.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06191f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#06191f;--panel:#0d2c33;--raise:#143c44;--line:#2a5b62;--ink:#effaf7;--soft:#a8cfcb;--red:#d42a46;--red2:#a3152f;--mint:#8fe3cb;--rose:#ffb3c0;--glow:#ffd27a;--ok:#8bebbd;--okbg:#0f4a3c;--no:#ffa3b0;--nobg:#571b2b;--disp:Grandstander,Nunito,"Trebuchet MS",sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.btn{min-height:46px;padding:9px 20px;border:0;border-radius:23px;background:linear-gradient(#ea4560,var(--red) 55%,var(--red2));background-color:var(--red);color:#fff;font-weight:800;box-shadow:0 3px 0 #6d0c1e,inset 0 1px 0 #ffffff59;transition:transform .15s}
+.btn.alt{background:var(--raise);color:var(--ink);box-shadow:0 3px 0 #0008,inset 0 1px 0 #ffffff26}
+.btn:active{transform:translateY(3px)}
+.btn:disabled{opacity:.45;cursor:default}
+@media(hover:hover){.btn:hover:not(:disabled){transform:translateY(-2px)}}
+
+/* ---- night scene ---- */
+#scene{position:relative;overflow:clip;isolation:isolate;padding-top:clamp(18px,3vw,34px);background:linear-gradient(#04131a,#0a2f3a 42%,#155058 78%,#2a7474)}
+#scene>.bg{position:absolute;left:0;width:100%;pointer-events:none}
+#stars{top:0;height:58%}
+#stars g{animation:tw 3.4s ease-in-out infinite alternate}#stars g:nth-child(2){animation-delay:-1.2s}#stars g:nth-child(3){animation-delay:-2.5s}
+@keyframes tw{from{opacity:.95}to{opacity:.25}}
+#aurora{top:0;height:min(560px,62%)}
+#aurora path{animation:au 13s ease-in-out infinite alternate}#aurora path:nth-of-type(2){animation-duration:19s;animation-direction:alternate-reverse}#aurora path:nth-of-type(3){animation-duration:16s}
+@keyframes au{from{transform:translateX(-60px) skewX(-7deg);opacity:.45}to{transform:translateX(60px) skewX(7deg);opacity:1}}
+#moon{position:absolute;z-index:0;width:clamp(70px,10vw,128px);right:7%;top:clamp(34px,5vw,60px);overflow:visible}
+#land{bottom:0;height:100%}
+#sleigh{position:absolute;z-index:1;top:clamp(240px,21vw,296px);left:0;width:clamp(190px,24vw,330px);overflow:visible;animation:fly 26s linear infinite;pointer-events:none}
+@keyframes fly{0%{transform:translate(105vw,30px) rotate(5deg)}22%{transform:translate(38vw,14px) rotate(2deg)}45%,100%{transform:translate(-350px,-90px) rotate(7deg)}}
+#sleigh .gal{animation:gal .5s ease-in-out infinite alternate}#sleigh .gal+.gal{animation-delay:-.25s}
+@keyframes gal{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+canvas.snow{position:absolute;left:0;width:100%;pointer-events:none}
+#s1{top:0;height:100%;z-index:0}#s2{bottom:0;height:72%;z-index:4}
+
+.top{position:relative;z-index:3;max-width:940px;margin:auto;padding-inline:20px;text-align:center}
+h1{font-size:clamp(33px,5.4vw,54px);font-weight:800;text-shadow:0 3px 0 #0006}
+.top p{max-width:54ch;margin:8px auto 14px;font-size:17px;text-wrap:balance}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;font-weight:800}
+#prog{flex:1 0 100%;display:grid;justify-items:center;gap:6px}
+#prog i{display:block;width:min(270px,80%);height:12px;border-radius:6px;background:#0007;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff2e}
+#prog i::before{content:"";display:block;height:100%;width:var(--w);border-radius:6px;background:repeating-linear-gradient(115deg,#fff 0 9px,var(--red) 9px 18px);transition:width .7s}
+
+#house{position:relative;z-index:2;width:min(860px,calc(100% - 28px));margin:clamp(20px,3vw,34px) auto 0}
+#roof{display:block;width:109%;margin:0 -4.5% -4px;position:relative;z-index:2;overflow:visible}
+.bulb{animation:bl 1.8s ease-in-out infinite alternate}.b1{animation-delay:-.6s}.b2{animation-delay:-1.2s}.b3{animation-delay:-1.8s}
+@keyframes bl{from{opacity:1}to{opacity:.3}}
+.puff{animation:pf 6s linear infinite}.puff:nth-child(2){animation-delay:-2s}.puff:nth-child(3){animation-delay:-4s}
+@keyframes pf{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.6}100%{transform:translate(46px,-92px) scale(1.7);opacity:0}}
+.sec{transform-origin:500px 160px;animation:sec 60s steps(60) infinite}@keyframes sec{to{transform:rotate(360deg)}}
+#wall{position:relative;padding:clamp(14px,2.2vw,26px) clamp(20px,4vw,50px) clamp(104px,16vw,150px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(13px,2vw,20px) clamp(8px,1.6vw,17px);background:radial-gradient(ellipse at 50% 100%,#e98f4355,transparent 60%),linear-gradient(90deg,#0000 55%,#0004),linear-gradient(#7c3f1e,#96502a)}
+#wall::before,#wall::after{content:"";position:absolute;top:0;bottom:0;width:clamp(9px,1.7vw,20px);background:linear-gradient(90deg,#0000 40%,#0005),repeating-linear-gradient(145deg,#fff 0 13px,var(--red) 13px 26px)}
+#wall::before{left:0}#wall::after{right:0}
+
+.door{position:relative;aspect-ratio:1/1.06;padding:0;border:clamp(3px,.5vw,5px) solid #eef8f7;border-radius:16px 16px 7px 7px;background:radial-gradient(circle at 50% 62%,#fff0b8,#ffc861 55%,#d9772a);perspective:520px;box-shadow:0 6px 12px #2b0f03a6;animation:pop .5s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i)*22ms)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.door::before,.door::after{content:"";position:absolute;left:-9%;right:-9%;background:linear-gradient(#fff,#bfe0e4);pointer-events:none}
+.door::before{z-index:3;top:-8px;height:10px;left:4%;right:4%;border-radius:9px 9px 6px 8px/9px 9px 3px 5px}
+.door::after{bottom:-9px;height:10px;border-radius:6px}
+.door.open{box-shadow:0 0 22px 3px #ffc45f8c}
+.pic{position:absolute;inset:0;overflow:hidden;border-radius:11px 11px 2px 2px;display:grid;place-items:end center}
+.pic svg{width:100%;height:100%;display:block}
+.door.open .pic svg{animation:rise .55s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes rise{from{transform:translateY(70%)}}
+.leaf{position:absolute;inset:0;display:grid;place-items:center;border-radius:11px 11px 2px 2px;transform-origin:0 50%;transition:transform .5s cubic-bezier(.3,.2,.2,1);font:800 clamp(23px,4vw,42px)/1 var(--disp);padding-top:.14em;text-shadow:0 2px 0 #0002;box-shadow:inset 0 0 0 clamp(3px,.6vw,5px) #fff3,inset 0 0 0 clamp(4px,.8vw,7px) #0002,inset -7px -9px 16px #0003,inset 5px 6px 12px #ffffff4d}
+.leaf::after{content:"";position:absolute;right:11%;top:52%;width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d0,#f0ae35 60%,#8d5a0c)}
+.c0{background-color:#c9243f;color:#fff}.c1{background-color:#7fd6be;color:#07343a}.c2{background-color:#fdeccd;color:#8f1229}.c3{background-color:#ffadba;color:#7d0f26}
+.door.peek .leaf{transform:rotateY(-24deg)}.door.open .leaf{transform:rotateY(-82deg)}
+@media(hover:hover){.door:hover:not(.open) .leaf{transform:rotateY(-30deg)}}.door:focus-visible:not(.open) .leaf{transform:rotateY(-30deg)}
+.door .st,.door .num{position:absolute;z-index:4;display:none;background:#5d0b1c;color:#fff;border-radius:10px}
+.door .st{left:50%;bottom:-14px;transform:translateX(-50%);padding:3px 6px;line-height:0;gap:1px}
+.door .num{right:-5px;top:-9px;min-width:25px;height:24px;font:800 15px/27px var(--disp);padding-inline:5px;text-align:center}
+.door.open .st{display:flex}.door.open .st:empty{display:none}.door.open .num{display:block}
+.st svg{flex:none;width:13px;height:13px}
+
+#yard{position:relative;z-index:3;max-width:1300px;margin:calc(-1*clamp(88px,13vw,124px)) auto 0;padding-inline:clamp(4px,2vw,24px);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#yard svg{flex:0 1 auto;height:clamp(112px,16vw,178px);width:auto;overflow:visible;pointer-events:auto;cursor:pointer}
+#yard .deer{height:clamp(140px,20vw,226px)}#yard .tree{height:clamp(150px,23vw,270px)}
+#yard .jump{animation:jump .75s cubic-bezier(.3,.6,.4,1)}
+@keyframes jump{0%,100%{translate:0 0}20%{translate:0 4px}50%{translate:0 -46px}78%{translate:0 0}88%{translate:0 -9px}}
+.flip{transform:scaleX(-1)}
+#ground{display:block;width:100%;height:clamp(92px,11vw,128px);margin-top:-38px;position:relative;z-index:2}
+.live .arm{transform-origin:38px 102px;animation:wave .9s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(-9deg)}to{transform:rotate(16deg)}}
+.live .eye{animation:blink 4.3s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.live .elfeye{transform-origin:60px 68px}.live .deereye{transform-origin:60px 55px}
+.live .tip{transform-origin:80px 26px;animation:tip 2.2s ease-in-out infinite alternate}@keyframes tip{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.live .bod{transform-origin:60px 180px;animation:br 1.7s ease-in-out infinite alternate}@keyframes br{from{transform:none}to{transform:scale(1.02,.975)}}
+.live .hd{transform-origin:92px 88px;animation:nod 2.6s ease-in-out infinite alternate}@keyframes nod{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.live .tail{transform-origin:180px 112px;animation:tl .5s ease-in-out infinite alternate}@keyframes tl{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+.live+.live .bod{animation-delay:-.8s}.live+.live .eye{animation-delay:-1.9s}.live+.live .hd{animation-delay:-1.3s}
+
+/* ---- below the snow ---- */
+main{padding:clamp(8px,2vw,24px) max(16px,4vw) 56px}
+main>*{max-width:1160px;margin-inline:auto}
+h2{font-size:clamp(27px,4vw,38px)}
+#msgbox{text-align:center}
+#msg{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 26px;margin-block:22px 18px}
+#msg div{display:flex;gap:6px;border-top:3px solid #3d7a6d;border-radius:3px;padding:0 4px}
+#msg i{position:relative;display:grid;place-items:center;width:clamp(37px,4vw,46px);aspect-ratio:1;margin-top:17px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 2px var(--line);color:var(--soft);font:700 14px/1 Nunito,sans-serif;transform-origin:50% -17px}
+#msg i::before{content:"";position:absolute;top:-17px;left:calc(50% - 5px);width:10px;height:18px;border-radius:0 0 3px 3px;background:linear-gradient(#3d7a6d 9px,#d9a83f 9px)}
+#msg i.on{background:radial-gradient(circle at 34% 28%,#ff9aa9,#d42a46 45%,#7d0f26);box-shadow:0 0 16px #ff5f7780;color:#fff;font:800 clamp(21px,2.6vw,27px)/1 var(--disp);padding-top:.12em;animation:sway 2.4s ease-in-out infinite alternate}
+#msg i.on:nth-child(2n){animation-delay:-1.2s;background-image:radial-gradient(circle at 34% 28%,#a5f3dc,#1b8a74 45%,#07423a);box-shadow:0 0 16px #4fe0b980}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+#msgnote{color:var(--soft)}
+#teach{background:var(--panel);margin-top:46px;border-radius:26px;padding:clamp(20px,4vw,42px)}
+#teach>p{max-width:70ch;margin-top:10px}
+#routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px;margin-top:24px}
+#routes h3{font-family:Nunito,sans-serif;font-size:18px;line-height:1.3;color:var(--mint)}
+#routes p{margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{width:44px;height:44px;border:0;border-radius:13px;background:var(--raise);box-shadow:inset 0 1px 0 #fff3,0 2px 0 #0007;font:800 19px/1 var(--disp);padding-top:5px}
+.chips button.did{background:#1b7a66}
+@media(hover:hover){.chips button:hover{background:var(--red)}}
+details{margin-top:26px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+#list{list-style:none;padding:0;margin:8px 0 0;columns:3 260px;column-gap:28px}
+#list li{break-inside:avoid;padding:6px 0;display:flex;gap:10px}
+#list b{flex:0 0 26px;font:800 18px/1.4 var(--disp);color:var(--rose)}
+#list span{display:block;font-size:14px;color:var(--soft)}
+
+/* ---- dialog ---- */
+dialog{border:0;padding:0;width:min(800px,calc(100% - 32px));max-width:100%;max-height:min(92dvh,920px);border-radius:26px;background:var(--panel);color:var(--ink);overflow:hidden;box-shadow:0 24px 80px #000b,0 0 0 2px #ffffff1f}
+dialog.wide{width:min(1120px,calc(100% - 32px))}
+dialog[open]{display:flex;flex-direction:column;animation:grow .38s cubic-bezier(.2,1.1,.4,1)}
+@keyframes grow{from{transform:translate(var(--ox,0),var(--oy,0)) scale(.12);opacity:.2}}
+dialog::backdrop{background:#020c10d9;animation:fade .3s}@keyframes fade{from{opacity:0}}
+.head{position:relative;flex:none;display:grid;grid-template-columns:clamp(100px,16vw,140px) minmax(0,1fr) 46px;gap:0 18px;padding:14px 14px 0 20px;align-items:end;color:#fff;border-bottom:7px solid #e3f3f4}
+.head.h0{background:linear-gradient(120deg,#b3203b,#6d0f23)}.head.h1{background:linear-gradient(120deg,#167062,#0a3f42)}.head.h2{background:linear-gradient(120deg,#985024,#582a12)}.head.h3{background:linear-gradient(120deg,#a83a59,#661a35)}
+.head>svg{width:100%;height:clamp(112px,16vw,146px);display:block;overflow:hidden;animation:rise .6s .12s cubic-bezier(.3,1.4,.5,1) backwards}
+.head>div{align-self:center;padding-bottom:14px}
+.head small{font-size:14px;font-weight:800}
+.head h2{font-size:clamp(25px,4.1vw,37px);margin:2px 0 6px}
+#cl{align-self:start;width:44px;height:44px;border:0;border-radius:50%;background:#0005;font-size:25px;line-height:1}
+#task{position:relative;overflow-y:auto;padding:20px clamp(16px,3.5vw,32px) 30px;overscroll-behavior:contain}
+.how{font-weight:700;margin-bottom:12px}
+.bulbs{display:flex;gap:0;margin-bottom:20px;height:24px;border-top:3px solid #3d7a6d;border-radius:3px;justify-content:space-around}
+.bulbs i{width:13px;height:18px;border-radius:5px 5px 50% 50%/4px 4px 70% 70%;background:#24525a;border-top:4px solid #10262b;transition:background .3s,box-shadow .3s}
+.bulbs i.y{background:#7ff0b8;box-shadow:0 3px 13px #62f0ad}.bulbs i.n{background:#ff7088;box-shadow:0 3px 13px #ff5f77}
+.text{background:var(--raise);border-radius:18px;padding:16px 20px;margin-bottom:20px}
+.text p+p{margin-top:10px}
+.q{padding:16px 0;border-top:1px solid var(--line)}
+.q>p:first-child{font-size:17.5px;font-weight:700;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:9px}
+.o{min-height:47px;padding:9px 16px;border:2px solid #3d7680;border-radius:15px;background:#103840;text-align:start;font-weight:700;transition:transform .15s,background .2s,border-color .2s}
+@media(hover:hover){button.o:hover:not(:disabled){border-color:var(--rose);transform:translateY(-2px)}}
+button.o:active:not(:disabled){transform:scale(.96)}
+.o:disabled{cursor:default;color:var(--soft)}
+.o.sel{background:#6b2036;border-color:var(--rose)}
+.o.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:800;animation:good .4s}
+.o.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through;animation:sh .3s}
+@keyframes good{40%{transform:scale(1.07)}}
+.why{margin-top:10px;font-size:15.5px;animation:fade .4s}
+.why b{color:var(--ok)}.why.bad b{color:var(--no)}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px clamp(10px,3vw,28px)}
+.pairs>div{display:grid;gap:9px;align-content:start}
+.pairs .o{width:100%;min-height:58px;padding-inline:13px}
+.pairs small{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fill{line-height:2.5}
+.fill .cue{display:block;line-height:1.5;font-weight:600;color:var(--soft)}
+.fill input{min-height:44px;padding:4px 11px;border:2px solid #4c8b94;border-radius:11px;background:#06191f;font-size:16px;font-weight:700;max-width:100%}
+.fill input:focus{border-color:var(--glow);outline:0;box-shadow:0 0 0 3px #ffd27a4d}
+.fill input.ok{background:var(--okbg);border-color:var(--ok)}.fill input.no{background:var(--nobg);border-color:var(--no)}
+.fill em{font-style:normal;font-weight:800;color:var(--ok);margin-left:6px}
+.fill strong{color:var(--rose)}
+.line{min-height:64px;padding:8px;border-radius:16px;background:#06191f;box-shadow:inset 0 0 0 2px var(--line);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:7px}
+.toks{display:flex;flex-wrap:wrap;gap:4px}
+.toks .o{padding:7px 9px;background:none;border-color:transparent;min-height:44px;font-size:17.5px}
+.toks .o.ok{background:var(--okbg);border-color:var(--ok)}.toks .o.no{background:var(--nobg);border-color:var(--no)}
+.card{position:relative;background:linear-gradient(130deg,#c72640,#7d1027);color:#fff;border-radius:24px;padding:clamp(22px,4vw,36px);min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;box-shadow:inset 0 0 0 3px #ffffff38}
+.card p{font:700 clamp(22px,3.6vw,30px)/1.25 var(--disp)}
+.flipin{animation:flipin .45s cubic-bezier(.2,.9,.3,1)}@keyframes flipin{from{transform:perspective(900px) rotateY(70deg);opacity:0}}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.timer{--p:1;display:grid;place-items:center;width:74px;height:74px;border-radius:50%;font:800 22px/1 var(--disp);padding-top:4px;background:radial-gradient(var(--panel) 56%,transparent 58%),conic-gradient(var(--mint) calc(var(--p)*1turn),#0008 0)}
+.timer.up{animation:good .4s 4;background:var(--red)}
+.say{margin-top:22px}
+.say ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:9px 0 0}
+.say li{background:var(--raise);border-radius:13px;padding:6px 13px;font-weight:600}
+.say li.got{background:var(--okbg);color:var(--ok);font-weight:800}.say li.got::before{content:"✓ "}
+textarea{width:100%;min-height:180px;padding:14px;border:2px solid #4c8b94;border-radius:16px;background:#06191f;font-size:17px;resize:vertical}
+#res{margin-top:24px;background:linear-gradient(130deg,#17525a,#0f3a41);border-radius:22px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center;box-shadow:inset 0 0 0 2px #8fe3cb59;animation:fade .4s}
+#res .big{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ff9aa9,#d42a46 45%,#7d0f26);font:800 50px/1 var(--disp);padding-top:8px;animation:spin .8s cubic-bezier(.2,1.2,.4,1)}
+@keyframes spin{from{transform:rotateY(540deg) scale(.2)}}
+#res .st{display:flex;gap:3px}#res .st svg{width:30px;height:30px;animation:spin .6s cubic-bezier(.2,1.4,.4,1) backwards}#res .st svg:nth-child(2){animation-delay:.15s}#res .st svg:nth-child(3){animation-delay:.3s}
+#res .row{grid-column:1/-1;margin-top:10px}
+canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.party{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:6px;background:linear-gradient(#04131a,#175760);border-radius:22px;padding:90px 10px 0;margin-top:18px;overflow:hidden;border-bottom:12px solid #e3f3f4}
+.party>svg{height:clamp(80px,17vw,150px);flex:0 1 auto;animation:hop .55s ease-in-out infinite alternate}.party>svg:nth-child(2n){animation-delay:-.55s}
+@keyframes hop{to{transform:translateY(-13px)}}
+.wish{font:800 clamp(31px,6vw,52px)/1.08 var(--disp);color:var(--rose);text-align:center;margin:6px 0 12px;text-wrap:balance}
+
+/* ---- PC ---- */
+@media(min-width:1080px){
+ #house{width:min(1060px,max(860px,112dvh))}
+ #wall{grid-template-columns:repeat(8,minmax(0,1fr));padding-bottom:128px}
+ #yard{margin-top:-112px}
+ #task.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:34px;align-content:start}
+ #task.two>.how,#task.two>.bulbs,#task.two>#res{grid-column:1/-1}
+ #task.two>.text{grid-column:1;grid-row:3/span 4;align-self:start;position:sticky;top:0;font-size:17px}
+ #task.two>.q{grid-column:2}
+}
+/* ---- phone ---- */
+@media(max-width:620px){
+ .top p{font-size:16px}
+ #moon{top:auto;bottom:-12px;right:9px;width:46px}
+ #prog i{width:200px}#sleigh{top:272px}
+ #wall{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 10px;padding-inline:19px}
+ #roof{width:113%;margin-inline:-6.5%}
+ #yard .x{display:none}
+ dialog,dialog.wide{width:100%;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+ dialog[open]{animation-name:up}@keyframes up{from{transform:translateY(60%);opacity:0}}
+ .head{grid-template-columns:78px minmax(0,1fr) 44px;gap:0 12px;padding:10px 10px 0 12px}
+ .head>svg{height:92px}.head p{font-size:15px;line-height:1.4}
+ .ch{flex-direction:column}.ch .o{width:100%}
+ #res{padding:16px}#res .row .btn,#dlg .row>.btn{flex:1 1 auto}
+ #routes{gap:22px}
+}
+@media(max-height:520px){dialog{overflow-y:auto;max-height:100dvh}#task{overflow:visible}.head>svg{height:84px}.head p{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#sleigh{transform:translate(58vw,-10px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a0208" stop-opacity=".5"/></linearGradient>
+ <linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a9d3da"/></linearGradient>
+ <radialGradient id="halo"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="nose"><stop offset="0" stop-color="#ff5a6e" stop-opacity=".9"/><stop offset="1" stop-color="#ff3a55" stop-opacity="0"/></radialGradient>
+ <radialGradient id="face" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#4a0d0a" stop-opacity=".42"/></radialGradient>
+ <linearGradient id="au1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ff0b8" stop-opacity="0"/><stop offset=".75" stop-color="#4ff0b8" stop-opacity=".4"/><stop offset="1" stop-color="#4ff0b8" stop-opacity="0"/></linearGradient>
+ <linearGradient id="au2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7d9d" stop-opacity="0"/><stop offset=".7" stop-color="#5fe0e0" stop-opacity=".34"/><stop offset="1" stop-color="#5fe0e0" stop-opacity="0"/></linearGradient>
+ <pattern id="tile" width="44" height="30" patternUnits="userSpaceOnUse"><rect width="44" height="30" fill="#5a2612"/><path d="M0 0H44V8Q44 26 22 26T0 8Z" fill="#7b3a1c"/><path d="M4 6Q6 21 22 22" stroke="#a65a30" stroke-width="2" fill="none"/></pattern>
+</defs></svg>
+<header id="scene">
+  <svg id="stars" class="bg" aria-hidden="true"></svg>
+  <svg id="aurora" class="bg" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="url(#au1)" d="M-120 90Q120 -30 340 70T760 60T1320 20V330Q1100 420 780 320T330 350T-120 380Z"/>
+    <path fill="url(#au2)" d="M-120 180Q180 60 420 150T900 110T1320 150V380Q1000 470 720 380T260 440T-120 420Z"/>
+    <path fill="url(#au1)" d="M-140 60Q360 -60 760 50T1340 60V240Q1040 330 780 230T-140 260Z"/>
+  </svg>
+  <svg id="land" class="bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <canvas id="s1" class="snow" aria-hidden="true"></canvas>
+  <svg id="sleigh" viewBox="0 0 430 150" aria-hidden="true"></svg>
+  <div class="top">
+    <h1>The elves' advent calendar</h1>
+    <p>Behind every door there is a short B2 English task. Open them in any order: each one you finish gives you a letter of the elves' secret message.</p>
+    <div class="bar">
+      <button class="btn" id="rand">Surprise me</button>
+      <button class="btn alt" id="reset">Start again</button>
+      <div id="prog"><i></i><span aria-live="polite"></span></div>
+    </div>
+    <svg id="moon" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="98" fill="url(#halo)" opacity=".5"/><circle cx="50" cy="50" r="46" fill="#f4fbf3"/><g fill="#c9dfdc"><circle cx="35" cy="37" r="9"/><circle cx="62" cy="60" r="12"/><circle cx="64" cy="29" r="5"/><circle cx="34" cy="68" r="6"/></g><path fill="#0d3a441f" d="M62 6A46 46 0 0 1 50 96Q96 60 62 6Z"/></svg>
+  </div>
+  <div id="house">
+    <svg id="roof" viewBox="0 -14 1000 266" aria-hidden="true"></svg>
+    <div id="wall"></div>
+  </div>
+  <div id="yard" aria-hidden="true"></div>
+  <svg id="ground" viewBox="0 0 1200 128" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#sn)" d="M0 26Q300 -8 600 20T1200 12V84Q1110 122 1010 92T800 100T590 90T390 108T190 88T0 100Z"/><path fill="#ffffff80" d="M0 26Q300 -8 600 20T1200 12V20Q900 -2 600 29T0 36Z"/></svg>
+  <canvas id="s2" class="snow" aria-hidden="true"></canvas>
+</header>
+<main>
+  <section id="msgbox">
+    <h2>The secret message</h2>
+    <div id="msg"></div>
+    <p id="msgnote"></p>
+  </section>
+  <section id="teach" lang="uk">
+    <h2>Для вчителя</h2>
+    <p>Кожні дверцята займають приблизно 4–8 хвилин, а письмові завдання 10–12. Відповіді перевіряються одразу, з коротким поясненням; у словникових завданнях після правильної пари з'являється переклад. Прогрес зберігається в цьому браузері. Ось три готові маршрути:</p>
+    <div id="routes"></div>
+    <details><summary>Що за кожними дверцятами</summary><ol id="list" lang="en"></ol></details>
+  </section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* ---------- drawings ---------- */
+const elf=(o,cls='',vb='0 0 120 196')=>`<svg class="elf ${cls}" viewBox="${vb}"><g class="bod">
+<path d="M46 140V176M74 140V176" stroke="#f7fbfa" stroke-width="14"/><path d="M46 146V176M74 146V176" stroke="${o.h}" stroke-width="14" stroke-dasharray="6 6"/>
+<path fill="${o.h}" d="M55 173V190H26Q14 190 12 175Q20 183 30 179L38 173ZM65 173V190H94Q106 190 108 175Q100 183 90 179L82 173Z"/><path fill="url(#sh)" d="M55 173V190H26Q14 190 12 175Q20 183 30 179L38 173ZM65 173V190H94Q106 190 108 175Q100 183 90 179L82 173Z"/>
+<circle cx="12" cy="174" r="4.5" fill="#ffd766"/><circle cx="108" cy="174" r="4.5" fill="#ffd766"/>
+<g class="${o.up?'arm':''}"><path d="${o.up?'M37 104Q17 94 13 68':'M37 104Q18 116 20 132'}" stroke="${o.c}" stroke-width="15" stroke-linecap="round" fill="none"/><path d="${o.up?'M6 66L20 62':'M13 132L28 134'}" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="${o.up?11:20}" cy="${o.up?53:143}" r="8.5" fill="${o.h}"/><circle cx="${o.up?19:27}" cy="${o.up?56:140}" r="4" fill="${o.h}"/></g>
+<path d="M83 104Q104 112 101 132" stroke="${o.c}" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M83 104Q104 112 101 132" stroke="#1a020840" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M93 134L108 132" stroke="#dfeeee" stroke-width="8" stroke-linecap="round"/><circle cx="101" cy="143" r="8.5" fill="${o.h}"/>
+<path fill="${o.c}" d="M42 90H78Q91 118 96 147L85 158L73 148L60 160L47 148L35 158L24 147Q29 118 42 90Z"/><path fill="url(#sh)" d="M42 90H78Q91 118 96 147L85 158L73 148L60 160L47 148L35 158L24 147Q29 118 42 90Z"/>
+<path d="M27 143L36 151L47 141L60 153L73 141L84 151L93 143" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path fill="#4b2413" d="M31 121H89L91 132H29Z"/><rect x="51" y="118" width="18" height="17" rx="4" fill="#ffd766"/><rect x="56" y="123" width="8" height="7" rx="1" fill="#4b2413"/><circle cx="60" cy="108" r="3" fill="#ffd766"/>
+<path fill="${o.h}" d="M36 90L44 103L52 94L60 106L68 94L76 103L84 90Q60 82 36 90Z"/><path fill="#fff3" d="M36 90L44 103L52 94L60 106V86Q46 86 36 90Z"/>
+<path fill="${o.s}" d="M36 62Q14 48 3 54Q10 75 36 77ZM84 62Q106 48 117 54Q110 75 84 77Z"/><path fill="#b8323a55" d="M32 66Q18 57 10 58Q17 70 32 72ZM88 66Q102 57 110 58Q103 70 88 72Z"/>
+<path fill="${o.r}" d="M31 58Q27 86 40 93Q34 70 60 50Q86 70 80 93Q93 86 89 58Q60 30 31 58Z"/>
+<ellipse cx="60" cy="69" rx="28" ry="26" fill="${o.s}"/><ellipse cx="60" cy="69" rx="28" ry="26" fill="url(#face)"/>
+<circle cx="41" cy="78" r="6" fill="#ff4f6a59"/><circle cx="79" cy="78" r="6" fill="#ff4f6a59"/>
+<g class="eye elfeye"><ellipse cx="49" cy="69" rx="6" ry="7" fill="#fff"/><ellipse cx="71" cy="69" rx="6" ry="7" fill="#fff"/><circle cx="50" cy="70" r="4.2" fill="#2a1510"/><circle cx="70" cy="70" r="4.2" fill="#2a1510"/><circle cx="51.6" cy="68" r="1.5" fill="#fff"/><circle cx="71.6" cy="68" r="1.5" fill="#fff"/></g>
+<path d="M43 60Q48 57 54 60M66 60Q72 57 77 60" stroke="${o.r}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M50 82Q60 94 70 82Q60 85 50 82Z" fill="#7c1420"/><path d="M54 83.5Q60 86 66 83.5L64 86Q60 87 56 86Z" fill="#fff"/><ellipse cx="60" cy="76" rx="4" ry="3.2" fill="#e8656b8c"/>
+<path fill="${o.r}" d="M33 60Q42 64 54 51Q70 63 87 60Q82 42 60 42T33 60Z"/>
+<path fill="${o.c}" d="M33 50Q38 12 76 6Q86 5 90 16Q80 22 82 30Q87 38 87 50Z"/><path fill="url(#sh)" d="M33 50Q38 12 76 6Q86 5 90 16Q80 22 82 30Q87 38 87 50Z"/>
+<g class="tip"><path fill="${o.c}" d="M70 9Q98 0 106 30L97 33Q92 21 80 27Z"/><path fill="#1a020833" d="M80 27Q92 21 97 33L106 30Q104 20 98 13Q96 20 80 27Z"/><circle cx="102" cy="36" r="8" fill="#ffd766"/><circle cx="99" cy="33" r="2.4" fill="#fff9e0"/><path d="M97 38H107" stroke="#9a6410" stroke-width="1.8"/></g>
+<rect x="27" y="43" width="66" height="14" rx="7" fill="url(#sn)"/></g></svg>`;
+const DB='M56 80Q58 138 80 154Q120 169 168 154Q191 142 183 114Q174 95 146 98Q112 98 100 70Z';
+const deer=(o,cls='',vb='0 0 200 224',fly)=>`<svg class="deer ${cls}" viewBox="${vb}">
+${fly?`<path d="M92 146L58 168L30 160M108 148L82 178L58 178M156 146L182 172L206 166M168 142L196 158L214 146" stroke="${o.c}" stroke-width="13" fill="none" stroke-linejoin="round"/><path d="M38 163L28 160M66 178L56 178M198 168L208 165M207 150L216 144" stroke="#2a130b" stroke-width="13"/>`
+:`<path d="M99 146V206M165 146V206" stroke="#5a2f18" stroke-width="12"/><path d="M82 146V208M150 146V208" stroke="${o.c}" stroke-width="14"/><path d="M87 150V208M155 150V208" stroke="#1a020833" stroke-width="4"/><path stroke="#2a130b" stroke-width="14" d="M82 206V220M150 206V220"/><path stroke="#1d0c06" stroke-width="12" d="M99 203V215M165 203V215"/>`}
+<g class="tail"><path fill="url(#sn)" d="M177 106Q196 88 198 108Q194 124 177 122Z"/><path fill="${o.c}" d="M176 104Q188 90 197 100Q186 104 178 114Z"/></g>
+<path fill="${o.c}" d="${DB}"/><path fill="#f6dcb9" opacity=".65" d="M57 92Q60 138 80 153Q90 157 98 158Q78 134 76 96Z"/><path fill="url(#sh)" d="${DB}"/>
+<g fill="#fff3dc" opacity=".75"><circle cx="136" cy="111" r="4.4"/><circle cx="152" cy="108" r="4.8"/><circle cx="146" cy="122" r="3.6"/><circle cx="164" cy="117" r="4.2"/><circle cx="160" cy="130" r="3.2"/></g>
+<path d="M112 90Q108 130 118 160" stroke="${o.f}" stroke-width="9" fill="none"/><g fill="#ffd766"><circle cx="110.500" cy="106" r="4.6"/><circle cx="111" cy="124" r="4.6"/><circle cx="114" cy="142" r="4.6"/></g>
+<g class="hd"><g stroke="#8a5a30" stroke-width="7" stroke-linecap="round" fill="none"><path d="M66 38Q44 28 47 2M53 25Q38 22 32 8M81 36Q100 24 96 0M93 22Q108 20 115 5"/><path stroke="#d9a566" stroke-width="3" d="M64 35Q46 26 48 4M52 23Q39 20 34 9M83 33Q99 22 95 2M94 20Q107 18 113 6"/></g>
+<g>${[['47','2','#ff7088'],['32','8','#7ff0b8'],['96','0','#ffd766'],['115','5','#ff7088']].map(([x,y,c],i)=>`<g class="bulb b${i}"><circle cx="${x}" cy="${y}" r="11" fill="${c}" opacity=".28"/><circle cx="${x}" cy="${y}" r="4.6" fill="${c}"/></g>`).join('')}</g>
+<path fill="${o.c}" d="M84 46Q106 28 118 40Q112 60 88 60Z"/><path fill="#f0a894" d="M92 48Q105 38 111 42Q105 54 92 55Z"/>
+<path fill="${o.c}" d="M50 37Q84 24 97 52Q102 86 72 90Q50 93 32 82Q16 74 28 59Z"/><path fill="#1a02081f" d="M80 33Q93 40 97 52Q102 86 72 90Q62 91 52 90Q88 82 80 33Z"/>
+<path fill="${o.c}" d="M58 34Q62 22 72 25Q70 30 80 30Q76 38 66 40Z"/>
+<path fill="#f1cfa8" d="M28 59Q44 51 55 66Q59 85 44 88Q29 87 23 77Q19 66 28 59Z"/>
+${o.n==='#e2203f'?'<circle cx="24" cy="62" r="25" fill="url(#nose)"/>':''}<ellipse cx="24" cy="62" rx="10.500" ry="9.500" fill="${o.n}"/><ellipse cx="21" cy="58.500" rx="3.400" ry="2.400" fill="#fffb"/>
+<g class="eye deereye"><ellipse cx="61" cy="55" rx="6.500" ry="7.500" fill="#1d0f0b"/><circle cx="58.800" cy="52" r="2.300" fill="#fff"/><circle cx="63" cy="58" r="1.200" fill="#fff8"/></g><path d="M66 48L72 44M67.500 52L74 50" stroke="#1d0f0b" stroke-width="2.200" stroke-linecap="round"/>
+<circle cx="66" cy="70" r="6.500" fill="#ff4f6a3d"/><path d="M33 80Q43 84 51 74" stroke="#5a2f18" stroke-width="2.800" fill="none" stroke-linecap="round"/></g>
+<path fill="${o.f}" d="M55 90Q78 98 101 76L110 91Q84 113 57 107Z"/><path fill="url(#sh)" d="M55 90Q78 98 101 76L110 91Q84 113 57 107Z"/><path fill="${o.f}" d="M76 101L96 96L104 136L84 141Z"/><path stroke="#fff" stroke-width="5" d="M81 115L99 111M84 129L102 125"/><path stroke="${o.f}" stroke-width="3" d="M86 140L87 149M92 139L94 148M99 137L101 146"/></svg>`;
+const E=[
+ {n:'Pip',c:'#cf2743',h:'#1a7a5c',s:'#ffd6b3',r:'#c0601f',up:1},
+ {n:'Juniper',c:'#1f8a68',h:'#cf2743',s:'#a86a43',r:'#2b1710'},
+ {n:'Figgy',c:'#e2668a',h:'#8f1a38',s:'#f3c199',r:'#6b3619',up:1},
+ {n:'Tinsel',c:'#e59b1c',h:'#a01c37',s:'#7f5033',r:'#1d110c'}];
+const D=[
+ {name:'Comet',c:'#a5632f',f:'#cf2743',n:'#e2203f'},
+ {name:'Dasher',c:'#c28449',f:'#1f8a68',n:'#3a1d12'},
+ {name:'Blitzen',c:'#8a5130',f:'#e2668a',n:'#3a1d12'}];
+const H=[...E.map(o=>({name:o.n,draw:(c,v)=>elf(o,c,v),vb:'0 0 120 118'})),...D.map(o=>({name:o.name,draw:(c,v)=>deer(o,c,v),vb:'4 -12 124 130'}))];
+const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${on?'#ffd766':'#ffffff2b'}" d="M12 1.5L15.2 8.4L22.6 9.3L17.1 14.4L18.6 21.8L12 18.1L5.4 21.8L6.9 14.4L1.4 9.3L8.8 8.4Z"/></svg>`;
+const stars=n=>[1,2,3].map(i=>star(i<=n)).join('');
+const gift=(a,b,x=0,y=0,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="20" y="46" width="60" height="44" rx="4" fill="${a}"/><path fill="${b}" d="M43 46H57V90H43Z"/><rect x="20" y="46" width="60" height="44" rx="4" fill="url(#sh)"/><path fill="#0003" d="M20 50H80V55H20Z"/><rect x="15" y="34" width="70" height="16" rx="4" fill="${a}"/><path fill="${b}" d="M43 34H57V50H43Z"/><rect x="15" y="34" width="70" height="16" rx="4" fill="url(#sh)"/><path fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M50 33Q22 30 29 15Q42 6 50 33Q58 6 71 15Q78 30 50 33"/><circle cx="50" cy="32" r="6" fill="${b}"/></g>`;
+const snowman=`<circle cx="50" cy="75" r="24" fill="url(#sn)"/><circle cx="50" cy="39" r="18" fill="url(#sn)"/><path d="M27 66L8 52M14 57L8 60M73 66L92 50M86 55L93 57" stroke="#5a2f18" stroke-width="3" stroke-linecap="round"/><path fill="#1f8a68" d="M34 51Q50 61 66 51L68 59Q50 69 32 59ZM58 59L68 57L71 76L61 77Z"/><path fill="#a01c37" d="M36 5H64V22H73V28H27V22H36Z"/><path fill="#ffd766" d="M36 16H64V22H36Z"/><circle cx="44" cy="36" r="2.600" fill="#1d0f0b"/><circle cx="56" cy="36" r="2.600" fill="#1d0f0b"/><path fill="#ef7d22" d="M49 40L68 44L49 46Z"/><path d="M43 49Q49 53 55 50" stroke="#1d0f0b" stroke-width="1.800" fill="none"/><circle cx="50" cy="73" r="3" fill="#a01c37"/><circle cx="50" cy="85" r="3" fill="#a01c37"/>`;
+const X=[
+ `<svg viewBox="0 0 100 100">${gift('#1f8a68','#fff')}</svg>`,
+ `<svg viewBox="0 0 100 100"><path stroke="#8f1229" stroke-width="3" d="M50 0V24"/><rect x="41" y="19" width="18" height="13" rx="3" fill="#fff"/><circle cx="50" cy="61" r="31" fill="#cf2743"/><path fill="none" stroke="#fff" stroke-width="6" d="M20 55L33 65L45 55L57 65L69 55L80 63"/><path stroke="#ffd766" stroke-width="3" d="M26 77H74M25 45H75"/><circle cx="50" cy="61" r="31" fill="url(#face)"/><ellipse cx="38" cy="46" rx="7" ry="4.500" fill="#fff9" transform="rotate(-35 38 46)"/></svg>`,
+ `<svg viewBox="0 0 100 100">${snowman}</svg>`,
+ `<svg viewBox="0 0 100 100"><path fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" d="M36 90V38Q36 15 55 15T74 38"/><path fill="none" stroke="#cf2743" stroke-width="16" stroke-dasharray="9 9" d="M36 90V38Q36 15 55 15T74 38"/><path fill="none" stroke="#ffffff80" stroke-width="3" stroke-linecap="round" d="M31 88V38Q31 11 55 10"/><path fill="#1f8a68" d="M38 64Q14 48 12 66Q14 82 38 68Q60 84 64 68Q62 50 38 64Z"/><circle cx="38" cy="66" r="6" fill="#ffd766"/></svg>`,
+ `<svg viewBox="0 0 100 100"><path stroke="#7b3a1c" stroke-width="21" stroke-linecap="round" d="M23 53H77M50 44V64M46 66L35 87M54 66L65 87"/><circle cx="50" cy="27" r="20" fill="#7b3a1c"/><circle cx="50" cy="27" r="18" fill="#b9692f"/><path stroke="#b9692f" stroke-width="17" stroke-linecap="round" d="M24 52H76M50 44V64M46 66L36 86M54 66L64 86"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M42 32Q50 40 58 32M21 46V58M79 46V58M31 82L41 87M69 82L59 87"/><circle cx="43" cy="24" r="2.800" fill="#fff"/><circle cx="57" cy="24" r="2.800" fill="#fff"/><circle cx="50" cy="52" r="3.500" fill="#cf2743"/><circle cx="50" cy="63" r="3.500" fill="#1f8a68"/></svg>`];
+const pic=i=>i%5===2?X[(i/5|0)%5]:H[T[i].h].draw('',H[T[i].h].vb);
+const bulb=(x,y,c,i,r=5)=>`<g class="bulb b${i%4}"><circle cx="${x}" cy="${y}" r="${r*3}" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.3}" fill="#fff"/></g>`;
+const LC=['#ff6480','#7ff0b8','#ffd766','#7fdcf0'];
+const yolka=c=>`<svg class="tree ${c}" viewBox="0 0 130 200"><path fill="#4b2413" d="M56 170H74V196H56Z"/>${[[108,176,60],[74,136,49],[40,96,37],[14,60,24]].map(([t,b,w])=>`<path fill="#12604f" d="M65 ${t}Q${65+w*.5} ${b-12} ${65+w} ${b-6}Q${65+w*.7} ${b+8} ${65+w*.4} ${b}Q${65+w*.15} ${b+10} 65 ${b}Q${65-w*.15} ${b+10} ${65-w*.4} ${b}Q${65-w*.7} ${b+8} ${65-w} ${b-6}Q${65-w*.5} ${b-12} 65 ${t}Z"/><path fill="#04262a59" d="M65 ${t}Q${65+w*.5} ${b-12} ${65+w} ${b-6}Q${65+w*.7} ${b+8} ${65+w*.4} ${b}Q${65+w*.15} ${b+10} 65 ${b}Z"/><path stroke="#dff2f3" stroke-width="5" stroke-linecap="round" fill="none" d="M${65-w*.42} ${b-19}Q${65-w*.7} ${b-9} ${65-w+3} ${b-7}M${65+w*.5} ${b-15}Q${65+w*.8} ${b-8} ${65+w-3} ${b-7}"/>`).join('')}
+${[[65,50],[50,74],[80,86],[40,112],[66,104],[94,122],[30,152],[58,144],[84,158],[106,162]].map(([x,y],i)=>bulb(x,y,LC[i%4],i,4.6)).join('')}
+<circle cx="65" cy="13" r="30" fill="url(#halo)" opacity=".5"/><path fill="#ffd766" d="M65 -4L70 8L83 9L73 17L76 30L65 23L54 30L57 17L47 9L60 8Z"/></svg>`;
+const fir=(x,y,k,f,s)=>`<g transform="translate(${x} ${y}) scale(${k})"><path fill="${f}" d="M0 -150L26 -98H15L42 -52H26L58 0H-58L-26 -52H-42L-15 -98H-26Z"/>${s?`<path fill="${s}" d="M0 -150L-26 -98H-18L-4 -112ZM-15 -98L-42 -52H-32L-8 -72ZM-26 -52L-58 0H-44L-10 -30Z"/>`:''}</g>`;
+
+/* ---------- content ---------- */
+const MSG='MAY THE NEW YEAR BRING YOU JOY',L=[...MSG.replace(/ /g,'')];
+const T=[
+{t:'Festive collocations',k:'Vocabulary',h:0,m:4,s:'I wrap, I sing, I collocate. Do these words belong together?',how:'Tap a verb, then the words that go with it.',type:'match',
+ p:[['exchange','gifts','обмінюватися подарунками'],['propose','a toast','виголосити тост'],['put up','the decorations','розвісити прикраси'],['set off','fireworks','запускати феєрверки'],['count down','to midnight','вести відлік до півночі'],['make','a resolution','дати собі обіцянку']]},
+{t:'This time next week',k:'Grammar: future forms',h:4,m:4,s:'I plan my flights a year ahead, so I need every future tense there is.',how:'Choose the best future form.',type:'quiz',
+ q:[['By midnight on 31 December, the elves ___ over two million toys.',['will have wrapped','will be wrapping','are wrapping'],'“By midnight” sets a deadline, so we use the future perfect.'],
+ ["Don't ring at eight. We ___ dinner with my grandparents then.",["'ll be having","'ll have had",'have had'],'An action in progress at a future moment takes the future continuous.'],
+ ['This time tomorrow, Dasher ___ on a beach in Spain.',['will be lying','will have lain','lies'],'“This time tomorrow” points to an action in progress.'],
+ ['Next spring Comet ___ here for ten years.',['will have been working','will be working','has been working'],'“For ten years” up to a future point calls for the future perfect continuous.']]},
+{t:'New Year memories',k:'Speaking',h:1,m:8,s:'Pull up a chair and take a mug of cocoa. I want to hear stories.',how:'Talk for a minute on each card, then ask your partner a follow-up question.',type:'talk',
+ c:['Describe the most memorable New Year\'s Eve you have ever had.','Which family tradition would you never give up, and why?','Tell us about a present that turned out to be a complete surprise.','How have your winter holidays changed since you were a child?','Have you ever had a celebration that went wrong? What happened?'],
+ u:['What stands out is…','It all started when…','I used to…, but these days…','Looking back,…','It turned out that…']},
+{t:'Resolutions that stick',k:'Vocabulary: phrasal verbs',h:3,m:4,s:'Last year I took up yoga. Then I gave it up. This year will be different!',how:'Match each phrasal verb with its meaning.',type:'match',
+ p:[['take up','start a new hobby','почати займатися чимось'],['give up','stop a habit for good','кинути, відмовитися'],['cut down on','have or do less of something','скоротити, зменшити'],['stick to','continue, even when it is hard','дотримуватися'],['put off','delay until later','відкладати'],['look back on','think about the past','згадувати минуле']]},
+{t:"Figgy's messy postcard",k:'Grammar: error hunt',h:2,m:5,s:'I wrote five sentences in a hurry. There is one mistake in each. Oops!',how:'Tap the word that is wrong. You have one try per sentence.',type:'hunt',
+ q:[['I am looking forward to see you at the party.',['see'],'looking forward to <b>seeing</b> you: here “to” is a preposition, so an -ing form follows.'],
+ ["We were so exciting that we couldn't sleep.",['exciting'],'so <b>excited</b>: -ed for how people feel, -ing for what causes the feeling.'],
+ ["If I would have more time, I'd bake a gingerbread house.",['would','have'],'If I <b>had</b> more time: no “would” in this if-clause.'],
+ ['She suggested to go skating on the frozen lake.',['to','go'],'She suggested <b>going</b> skating: suggest + -ing.'],
+ ['Despite of the snow, the sleigh left on time.',['of','Despite'],'<b>Despite the snow</b> or <b>In spite of the snow</b>, but never “despite of”.']]},
+{t:'Midnight around the world',k:'Reading',h:5,m:7,s:'I pull the sleigh, so I see how everybody celebrates. Here are my notes.',how:"Read Dasher's travel notes and answer the questions.",type:'quiz',
+ x:["In Spain, I never land before the clock has finished striking. People eat twelve grapes, one with each stroke of midnight, and nobody can hold a conversation with a mouth that full. It is meant to bring luck for each month ahead, though to me it looks more like a sport.","Denmark is noisier. People save their chipped plates all year and smash them on their friends' doorsteps. A visitor might call it vandalism; a Dane would tell you that the bigger the pile, the more popular you are.","In Scotland, everything depends on who steps through the door first after midnight. Traditionally the ideal “first-footer” is a tall, dark-haired man carrying coal or shortbread. Reindeer, I have learnt, don't count.","Japan is where I finally catch my breath. Temple bells ring 108 times, slowly, and I have yet to find a better way to let go of an old year."],
+ q:[['What does Dasher suggest about eating the grapes?',['It is harder than it sounds.','It rarely brings any luck.','It takes too long.'],'“It looks more like a sport”, and nobody can speak with a mouth that full.'],
+ ['How would a Dane feel about a big pile of broken plates at the door?',['flattered','offended','indifferent'],'A bigger pile means that you are more popular.'],
+ ["Why does Dasher say that reindeer “don't count”?",['Dasher has tried to be a first-footer.','Reindeer are thought to be unlucky.','Reindeer cannot carry coal.'],'“I have learnt” hints, as a joke, at personal experience.'],
+ ['What does “I have yet to find a better way” mean?',['This is the best way Dasher knows.','Dasher is still looking for this place.','Dasher has found a better way since.'],'“Have yet to” + verb means that something has not happened so far.']]},
+{t:'Say it another way',k:'Use of English: transformations',h:1,m:7,s:'There is always another way to wrap a present, or a sentence.',how:'Complete the second sentence so that it means the same. Use the word in capitals without changing it.',type:'fill',
+ q:[["It's possible that the reindeer are asleep. <strong>MIGHT</strong>",'The reindeer [might be] asleep.'],
+ ['I regret eating so many mince pies. <strong>WISH</strong>',"I [wish I hadn't|wish I had not|wish that I hadn't|wish that I had not] eaten so many mince pies."],
+ ['They decorate the workshop every December. <strong>IS</strong>','The workshop [is decorated] every December.'],
+ ['The last time it snowed here was in 2021. <strong>SINCE</strong>',"It [hasn't snowed here since|has not snowed here since|hasn't snowed since|has not snowed since] 2021."],
+ ['Someone stole the star from our tree. <strong>HAD</strong>','We [had the star stolen|had our star stolen|had a star stolen] from our tree.']]},
+{t:'Tangled fairy lights',k:'Grammar: word order',h:0,m:5,s:'Someone has tangled the lights and all my sentences with them!',how:'Tap the words in the right order. Tap a word again to take it back.',type:'order',
+ q:[['Could you tell me where the presents are hidden?'],['What I love most about winter is the silence.','What I love about winter most is the silence.'],["I would rather you didn't open that door yet."],['Not only did it snow, but the lights went out too.']]},
+{t:'Icy idioms',k:'Vocabulary: idioms',h:6,m:5,s:'I never get cold feet. Well, hooves. Do you know what I mean?',how:'Choose the idiom that fits.',type:'quiz',
+ q:[["I can't come tonight. I'm completely ___ with work.",['snowed under','iced over','frozen out'],'be snowed under = have far too much to do (бути заваленим роботою)'],
+ ['Pip told a silly joke to ___, and soon everyone was chatting.',['break the ice','skate on thin ice','get cold feet'],'break the ice = help people relax when they first meet (розтопити лід)'],
+ ['Comet was going to sing at the party but got ___ at the last minute.',['cold feet','a cold shoulder','a cold fish'],'get cold feet = suddenly become too nervous to do something (злякатися в останню мить)'],
+ ['The lost parcels were just ___: the whole system had crashed.',['the tip of the iceberg','the icing on the cake','a walk in the snow'],'the tip of the iceberg = a small visible part of a big problem (верхівка айсберга)'],
+ ["That's the third time you've been late. You're ___.",['skating on thin ice','breaking the ice','snowed under'],'skate on thin ice = take a risk that may end badly (ходити по тонкому льоду)']]},
+{t:'Would you rather…?',k:'Speaking',h:2,m:7,s:"No sitting on the fence! Pick a side and defend it.",how:'Choose one option, give two reasons, then try to change your partner\'s mind.',type:'talk',
+ c:['Would you rather spend New Year\'s Eve with fifty strangers or completely alone?','Would you rather be given one expensive present or twenty tiny ones?','Would you rather live where it is always winter or where it never snows?','Would you rather know everything that will happen next year or nothing at all?','Would you rather cook for twenty guests or clean up after them?'],
+ u:["I'd much rather… than…","I'd go for… without hesitation",'The downside would be…','Fair point, but…',"You've almost convinced me"]},
+{t:'A voicemail from Juniper',k:'Listening',h:1,m:6,s:"You have one new message. I may have been talking rather fast…",how:'Listen twice, then answer. If there is no sound, open the text and have somebody read it aloud.',type:'quiz',
+ a:"Hi, it's Juniper from the wrapping department. I know the rehearsal was supposed to start at half past six, but Dasher's train has been delayed, so we've pushed it back to quarter past seven. Could you pick up some ribbon on your way? Don't bother with paper, we've got tons of it. Oh, and dress warmly. The heating broke down this morning, and although they've promised to fix it by tonight, I wouldn't count on it. See you there!",
+ q:[['What time does the rehearsal start now?',['7:15','6:30','7:45'],'“Pushed it back to quarter past seven”: push back = move to a later time.'],
+ ['What should you bring?',['ribbon','wrapping paper','ribbon and paper'],"“Don't bother with paper” = there is no need for it."],
+ ['What does Juniper think about the heating?',["It probably won't be fixed in time.",'It will certainly be working.','It is too expensive to fix.'],"“I wouldn't count on it” = I don't expect it to happen."]]},
+{t:'The night of the snowstorm',k:'Use of English: word formation',h:5,m:6,s:'That was a night to remember. Help me tell the story properly.',how:'Change the word in capitals so that it fits the gap.',type:'fill',
+ q:[['','Last winter the workshop had to face an [unexpected] <strong>EXPECT</strong> problem.'],
+ ['','A storm led to the [disappearance] <strong>APPEAR</strong> of three sleighs.'],
+ ['','By dawn the elves were completely [exhausted] <strong>EXHAUST</strong>.'],
+ ['','Even so, their [determination] <strong>DETERMINE</strong> paid off.'],
+ ['','[Surprisingly|Unsurprisingly] <strong>SURPRISE</strong>, every single parcel arrived on time.'],
+ ['','The reindeer looked back on that night with great [satisfaction] <strong>SATISFY</strong>.']]},
+{t:'If only we had a map',k:'Grammar: conditionals',h:4,m:4,s:'We did not get lost. We took the scenic route. By accident.',how:'Choose the correct form.',type:'quiz',
+ q:[["If Dasher ___ the map, we wouldn't have got lost.",['had checked','would have checked','checked'],'Third conditional: if + past perfect, would have + past participle.'],
+ ["If I hadn't stayed up until four, I ___ so tired now.",["wouldn't be","wouldn't have been","won't be"],'Mixed conditional: a past cause with a present result (“now”).'],
+ ['___ you hear the bells at midnight, make a wish.',['Should','Would','Had'],'“Should you hear” is a more formal way to say “if you hear”.'],
+ ["We'll watch the fireworks from the garden ___ it rains.",['unless','provided','as long as'],'unless = if not']]},
+{t:'The gingerbread kitchen',k:'Vocabulary: cooking',h:2,m:4,s:'Aprons on! You cannot follow my recipe without these verbs.',how:'Match each cooking verb with what you do.',type:'match',
+ p:[['knead','press and stretch dough with your hands','місити'],['simmer','cook gently, just below boiling','варити на повільному вогні'],['whisk','beat quickly to add air','збивати'],['sprinkle','scatter small bits over the top','посипати'],['drizzle','pour in a thin stream','поливати тонкою цівкою'],['grate','rub against a rough surface to make shreds','терти на тертці']]},
+{t:'A fresh start',k:'Use of English: open cloze',h:3,m:6,s:'I tore six words out of this article to make snowflakes. Sorry!',how:'Write one word in each gap.',type:'fill',
+ q:[['','Every January, millions of people decide to turn [over] a new leaf.'],
+ ['','They buy new trainers and promise themselves that this year will be different [from|to|than] the last.'],
+ ['','The trouble is that many of them aim [too|so|very] high and lose heart by February.'],
+ ['','Experts recommend breaking a big goal down [into] smaller steps.'],
+ ['','It also helps to tell a friend [who|that] will cheer you on.'],
+ ['','After all, a resolution is much easier to keep if you are not doing it on [your] own.']]},
+{t:'The perfect guest',k:'Everyday English',h:6,m:4,s:'Being polite is an art. I once ate the host\'s curtains, so take notes.',how:'Choose the most natural and polite reply.',type:'quiz',
+ q:[["“I got you a little something. It's nothing much.”",["Oh, you shouldn't have! It's lovely.","Yes, it isn't much.","You mustn't have done it."],'“You shouldn\'t have!” is a warm, set reply to a present.'],
+ ['“Another slice of cake?” You are full.',["It was delicious, but I couldn't manage another bite.","No, I don't want it.","I'm fed up, thanks."],'“Fed up” means annoyed, not full. If you are full, say so softly and praise the food.'],
+ ['“Do you mind if I open the window?” You agree.',['Not at all, go ahead.','Yes, of course I mind.',"I don't care."],'“Do you mind…?” needs a negative answer when you agree.'],
+ ["“We'd love you to join us on New Year's Eve.” You are busy.",["I'd love to, but I've already got plans.","I'd love, but I'm busy.",'I would like it, but no.'],'Keep the “to”: “I\'d love to”.']]},
+{t:'Elf gossip',k:'Grammar: reported speech',h:0,m:6,s:'Did you hear what they said? I will tell you exactly. More or less.',how:'Finish the reported version.',type:'fill',
+ q:[["“I've lost my hat,” said Pip.",'Pip said that he [had lost|\'d lost] his hat.'],
+ ["“Don't touch the sleigh!” Juniper told us.",'Juniper told us [not to touch] the sleigh.'],
+ ['“Did you feed Comet?” Tinsel asked me.',"Tinsel asked me [if I had fed|whether I had fed|if I'd fed|whether I'd fed] Comet."],
+ ["“Let's build a snowman,” said Figgy.",'Figgy suggested [building|that we build|we build|that we should build|we should build] a snowman.'],
+ ["“I'm sorry I broke the star,” said Dasher.",'Dasher apologised [for breaking|for having broken] the star.']]},
+{t:'Who ate the jam tart?',k:'Grammar: modals of deduction',h:3,m:4,s:'A crime has been committed in my kitchen. Think like a detective.',how:'Choose the logical option.',type:'quiz',
+ q:[['There are no footprints in the snow. The thief ___ through the yard.',["can't have walked",'must have walked','should have walked'],"can't have + past participle = I'm sure it didn't happen."],
+ ["Comet's nose is covered in jam. Comet ___ the tart!",['must have eaten',"can't have eaten",'must eat'],"must have + past participle = I'm almost certain that it happened."],
+ ["I'm not sure where Pip was at noon. He ___ in the kitchen.",['might have been','must be',"can't have been"],'might have + past participle = it is possible.'],
+ ['That tart was for everyone! You ___ it on your own.',["shouldn't have eaten","couldn't have eaten","might not have eaten"],"shouldn't have + past participle = it happened, and it was a mistake."]]},
+{t:'A thank-you card',k:'Writing',h:1,m:10,s:'A card with three warm sentences beats a long email. Try to use my favourite phrases.',how:'A friend sent you a present that you did not expect. Write a thank-you card of 50–80 words and use at least three of the phrases.',type:'write',id:'card',
+ u:[['thrilled','thrilled'],['even though','even though'],['look forward to / looking forward to','look(ing)? forward to'],['It was so thoughtful of you','thoughtful of you'],['remind me of / reminds me of','remind(s|ed)? me of']],
+ x:"Dear Sam, I was absolutely thrilled when I opened your parcel this morning! It was so thoughtful of you to remember that I collect old maps, even though I only mentioned it once. The one of the Carpathians reminds me of our summer hike, blisters included. It is already on the wall above my desk. I'm really looking forward to seeing you in January. Happy New Year! Love, Olia"},
+{t:'Cracker jokes',k:'Vocabulary: wordplay',h:4,m:4,s:'Warning: these jokes are so bad that they are good.',how:'Match each question with its punchline.',type:'match',
+ p:[['What do you get if you cross a snowman with a vampire?','Frostbite!','frostbite = обмороження; bite = укус'],['What do elves learn at school?','The elf-abet!','alphabet = алфавіт'],["What is an elf's favourite kind of music?",'Wrap!','wrap (загортати) звучить як rap'],['Why is it so cold at the end of the year?',"Because it's Decem-brrr!",'brrr = брр'],['What falls in winter but never gets hurt?','Snow!','fall = падати; про сніг — іти']]},
+{t:'Linking lights',k:'Grammar: linking words',h:5,m:4,s:'One broken link and the whole string of lights goes dark.',how:'Choose the right linking word.',type:'quiz',
+ q:[['___ it was minus twenty outside, the elves kept singing.',['Even though','Despite','However'],'even though + clause; despite + noun or -ing'],
+ ['Take a torch ___ the lights go out.',['in case','unless','otherwise'],'in case = because it might happen'],
+ ['Juniper loves a crowd, ___ Comet prefers a quiet stable.',['whereas','despite','therefore'],'whereas contrasts two facts.'],
+ ['We left early ___ miss the fireworks.',['so as not to','so that not','for not to'],'so as not to + verb = in order not to'],
+ ['___ the storm, all flights were cancelled.',['Owing to','Because','As a result'],'owing to + noun; because + clause; as a result <b>of</b> + noun']]},
+{t:'To do or doing?',k:'Grammar: gerund or infinitive',h:2,m:4,s:'I stopped to eat a biscuit. I have not stopped eating biscuits.',how:'Choose the right form.',type:'quiz',
+ q:[["I'll never forget ___ the northern lights for the first time.",['seeing','to see','see'],'forget + -ing = a memory of the past'],
+ ['Please remember ___ the candles before you go to bed.',['to blow out','blowing out','blow out'],'remember + to = not forget to do something'],
+ ['We were freezing, so we stopped ___ some hot chocolate on the way.',['to buy','buying','buy'],'stop + to = pause in order to do something else'],
+ ["It's no use ___ about the weather.",['complaining','to complain','complain'],"it's no use + -ing"],
+ ["I'd rather ___ in tonight than go out.",['stay','to stay','staying'],"I'd rather + infinitive without “to”"]]},
+{t:'The great snow debate',k:'Speaking',h:6,m:8,s:'Order, order! The Reindeer Parliament is now in session.',how:'One of you agrees, the other disagrees. Speak for a minute each, then swap sides.',type:'talk',
+ c:["New Year's resolutions are a waste of time.",'Fireworks should be replaced by light shows.','Adults should stop giving each other presents.','Winter holidays have become too commercial.','It is better to travel at New Year than to stay with family.'],
+ u:["I couldn't agree more",'I see it differently',"That may be true, but…",'What bothers me is that…','On balance,…']},
+{t:'A letter to future me',k:'Writing',h:3,m:12,s:'Write it, seal it, and I will hide it in the workshop until next December.',how:'Write 80–120 words to yourself, to be read a year from now. Use at least three of the phrases.',type:'write',id:'future',
+ u:[['By this time next year','by this time next year'],['I will have + past participle','will have|\'ll have'],['stick to','stick(ing)? to'],['instead of','instead of'],['I hope you','hope (that )?you']],
+ x:"Dear future me, By this time next year, I will have finished my driving course and read at least a dozen books in English, not just bought them. I hope you still remember how nervous I was on the first day of the new job, and how quickly that feeling passed. This year I want to stick to small, realistic goals instead of making a list that scares me. If something did not work out, be kind to yourself: you tried. And if everything went well, please celebrate properly and call the people who helped you along the way. See you in December! Love, Me"}
+];
+const R=[['Спілкування: близько 35 хвилин','Розминка, лексика, майбутні часи, слухання, ввічливі відповіді, дискусія.',[3,1,2,11,16,10]],['Традиції та плани: близько 40 хвилин','Читання, фразові дієслова, пропуски в тексті, дебати, лист собі.',[6,4,15,23,24]],['Use of English: близько 30 хвилин','Трансформації, словотвір, порядок слів, помилки, сполучники у форматі, близькому до іспиту.',[7,12,8,5,21]]];
+
+/* ---------- state ---------- */
+const KEY='elves-b2-v1';
+let S={done:{},draft:{}},P={n:0,log:[],val:{}},play=false,tick=0;
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done)S={done:o.done,draft:o.draft||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const cnt=()=>Object.keys(S.done).length;
+const mix=(a,seed)=>{a=[...a];let x=seed*7919+13;for(let i=a.length-1;i>0;i--){x=(x*1103515245+12345)%2147483648;const j=Math.floor(x/2147483648*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const col=i=>'c'+((i+(i/6|0))%4);
+
+/* ---------- scene ---------- */
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+{let x=7;const R=()=>(x=(x*16807)%2147483647)/2147483647;
+$('#stars').innerHTML=[0,1,2].map(()=>`<g fill="#eafff8">${Array.from({length:34},()=>`<circle cx="${(R()*100).toFixed(1)}%" cy="${(R()*100).toFixed(1)}%" r="${(.6+R()*1.3).toFixed(1)}"/>`).join('')}</g>`).join('');
+const row=(n,y,dy,k,f,s)=>Array.from({length:n},(_,i)=>fir((i+.2+R()*.6)*1600/n,y+R()*dy,k*(.75+R()*.55),f,s)).join('');
+$('#land').innerHTML=`<path fill="#1d5f69" d="M0 640L170 470L260 560L430 400L560 550L700 460L860 590L1040 420L1160 540L1330 390L1470 530L1600 450V1000H0Z"/><path fill="#9fd0d3" opacity=".75" d="M430 400L372 455L402 450L424 474L448 446L492 471ZM1330 390L1270 444L1302 440L1326 466L1350 436L1392 456ZM170 470L122 518L150 514L172 532L196 512L216 516ZM1040 420L994 464L1022 460L1044 482L1066 456L1086 460Z"/>
+${row(30,730,30,.8,'#124a52')}<path fill="#3f8f93" d="M0 740Q260 680 560 730T1100 710T1600 740V1000H0Z"/>
+${row(17,830,24,1.35,'#0c3a41','#5fa9ab')}<path fill="#7dbfc2" d="M0 850Q300 790 700 835T1600 820V1000H0Z"/>
+${[[60,960,2.3],[170,930,1.7],[285,965,1.35],[1330,965,1.4],[1440,930,1.8],[1550,962,2.4]].map(a=>fir(...a,'#0a3036','#a6d8da')).join('')}<path fill="#b5dde0" d="M0 930Q340 880 800 925T1600 905V1000H0Z"/>`}
+$('#sleigh').innerHTML=`<g fill="#ffe9a8">${Array.from({length:13},(_,i)=>`<circle class="bulb b${i%4}" cx="${352+i*7}" cy="${74+Math.sin(i*1.7)*22+i*2}" r="${2.8-i*.13}"/>`).join('')}</g><path d="M96 62Q170 92 246 74M182 62Q220 80 246 74" stroke="#ffd766" stroke-width="2" fill="none"/>
+<g class="gal"><svg x="0" y="8" width="112" height="118" viewBox="0 -12 220 230" overflow="visible">${deer(D[0],'','0 -12 220 230',1)}</svg></g><g class="gal"><svg x="96" y="8" width="112" height="118" viewBox="0 -12 220 230" overflow="visible">${deer(D[1],'','0 -12 220 230',1)}</svg></g>
+<svg x="254" y="2" width="70" height="70" viewBox="0 0 120 118">${elf(E[2],'','0 0 120 118')}</svg><path fill="#8a5130" d="M306 72Q296 26 326 24Q358 26 350 74Z"/><path fill="url(#sh)" d="M306 72Q296 26 326 24Q358 26 350 74Z"/><path stroke="#ffd766" stroke-width="4" d="M314 33H340"/>
+<path fill="#cf2743" d="M238 56Q236 100 268 102H336Q366 100 362 48Q350 44 348 62Q344 74 316 72H270Q254 72 252 56Q244 48 238 56Z"/><path fill="url(#sh)" d="M238 56Q236 100 268 102H336Q366 100 362 48Q350 44 348 62Q344 74 316 72H270Q254 72 252 56Q244 48 238 56Z"/><path d="M262 88Q300 96 342 86" stroke="#ffd766" stroke-width="4" fill="none"/><path d="M272 102V116M330 102V116M226 100Q226 117 246 117H358" stroke="#ffd766" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const wire=[];for(const [a,b,c] of [[[96,230],[330,206],[474,84]],[[526,84],[670,206],[904,230]]])for(let t=0;t<=1.001;t+=1/9){const u=1-t;wire.push([u*u*a[0]+2*u*t*b[0]+t*t*c[0],u*u*a[1]+2*u*t*b[1]+t*t*c[1]])}
+$('#roof').innerHTML=`<g transform="translate(752 14)"><g fill="#bcd9dc"><circle class="puff" r="17"/><circle class="puff" r="17"/><circle class="puff" r="17"/></g></g>
+<path fill="#6b2f17" d="M716 38H788V150H716Z"/><path stroke="#8f4a28" stroke-width="3" d="M716 60H788M716 82H788M716 104H788M740 38V60M764 60V82M740 82V104"/><path fill="#0004" d="M764 38H788V150H764Z"/><path fill="url(#sn)" d="M703 46Q702 20 728 24Q750 6 772 22Q802 20 800 46Q782 58 768 48Q750 60 734 48Q716 58 703 46Z"/>
+<path fill="url(#tile)" d="M500 34L915 252H85Z"/><path fill="#2b0f0359" d="M500 34L915 252H820L500 100L180 252H85Z"/>
+<circle cx="500" cy="160" r="100" fill="url(#halo)" opacity=".35"/><circle cx="500" cy="160" r="58" fill="#cf2743"/><circle cx="500" cy="160" r="58" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="15.180 15.180"/><circle cx="500" cy="160" r="47" fill="#fff3d2"/><circle cx="500" cy="160" r="47" fill="url(#face)" opacity=".6"/>
+${Array.from({length:12},(_,i)=>`<path stroke="#7d1027" stroke-width="${i%3?3:6}" stroke-linecap="round" d="M500 121V${i%3?126:130}" transform="rotate(${i*30} 500 160)"/>`).join('')}<path stroke="#5a1020" stroke-width="7" stroke-linecap="round" d="M500 160V136" transform="rotate(-3 500 160)"/><path stroke="#5a1020" stroke-width="5" stroke-linecap="round" d="M500 160V126" transform="rotate(-30 500 160)"/><path class="sec" stroke="#cf2743" stroke-width="2.500" d="M500 168V124"/><circle cx="500" cy="160" r="5" fill="#cf2743"/>
+<path fill="#d9f1f4" d="M58 226L64 252L71 226ZM120 226L126 249L132 226ZM178 214L183 240L190 212ZM258 184L264 212L271 184ZM336 154L341 178L347 153ZM653 153L659 178L665 154ZM729 184L736 212L742 184ZM810 212L817 240L823 214ZM868 226L874 249L880 226ZM929 226L936 252L942 226Z"/>
+<path fill="url(#sn)" d="M500 6Q522 6 538 20L974 198Q998 212 986 227Q966 240 944 222Q926 246 898 224Q876 240 852 214Q826 224 800 192Q772 206 748 170Q718 182 694 148Q664 156 640 122Q606 128 584 98Q540 104 500 70Q460 104 416 98Q394 128 360 122Q336 156 306 148Q282 182 252 170Q228 206 200 192Q174 224 148 214Q124 240 102 224Q74 246 56 222Q34 240 14 227Q2 212 26 198L462 20Q478 6 500 6Z"/>
+<path fill="#3f8f9b38" d="M538 20L974 198Q998 212 986 227Q966 240 944 222Q880 196 500 50Q512 20 538 20Z"/><path stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" d="M44 200L464 28"/>
+<path d="M96 230Q330 206 474 84M526 84Q670 206 904 230" stroke="#0a3036" stroke-width="3" fill="none"/>${wire.map(([x,y],i)=>bulb(x.toFixed(1),y+6,LC[i%4],i,7)).join('')}
+<svg x="206" y="-34" width="104" height="170" viewBox="0 0 120 196" overflow="visible">${elf(E[2],'live')}</svg><svg x="808" y="-6" width="156" height="175" viewBox="0 0 200 224" overflow="visible">${deer(D[1],'live')}</svg>`;
+$('#yard').innerHTML=deer(D[0],'flip live')+yolka('x')+elf(E[0],'live')+`<svg class="x" viewBox="0 0 190 150">${gift('#cf2743','#fff',0,55,1.05)}${gift('#7fd6be','#cf2743',78,62,.98)}${gift('#ffd766','#1f8a68',45,2,.8)}</svg>`+elf(E[1],'live')+`<svg class="x" viewBox="0 0 100 100">${snowman}</svg>`+elf(E[3],'x live')+yolka('x')+deer(D[2],'live');
+$('#yard').addEventListener('click',e=>{const s=e.target.closest('#yard>svg');if(s&&!calm.matches){s.classList.remove('jump');void s.getBoundingClientRect();s.classList.add('jump')}});
+$('#wall').innerHTML=T.map((d,i)=>`<button class="door" id="d${i+1}" data-n="${i+1}" style="--i:${i}"><span class="pic" aria-hidden="true">${pic(i)}</span><span class="leaf ${col(i)}" aria-hidden="true">${i+1}</span><span class="num" aria-hidden="true">${i+1}</span><span class="st" aria-hidden="true"></span></button>`).join('');
+$('#routes').innerHTML=R.map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p><div class="chips">${r[2].map(n=>`<button data-n="${n}" aria-label="Door ${n}">${n}</button>`).join('')}</div></div>`).join('');
+$('#list').innerHTML=T.map((d,i)=>`<li><b>${i+1}</b><div>${d.t}<span>${d.k}, about ${d.m} min</span></div></li>`).join('');
+const paint=()=>{
+ let tot=0;
+ T.forEach((d,i)=>{const n=i+1,s=S.done[n]||0,b=$('#d'+n);tot+=s;b.classList.toggle('open',!!s);b.querySelector('.st').innerHTML=s?stars(s):'';b.setAttribute('aria-label',`Door ${n}`+(s?`, ${d.t}, finished, ${s} of 3 stars`:''))});
+ document.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('did',!!S.done[b.dataset.n]));
+ $('#prog span').textContent=`${cnt()} of 24 doors, ${tot} of 72 stars`;$('#prog i').style.setProperty('--w',cnt()/24*100+'%');
+ let k=0;$('#msg').innerHTML=MSG.split(' ').map(w=>'<div>'+[...w].map(c=>{k++;return S.done[k]?`<i class="on">${c}</i>`:`<i>${k}</i>`}).join('')+'</div>').join('');
+ $('#msgnote').textContent=cnt()===24?'You have found every letter. Happy New Year from all the elves and reindeer!':'Each number shows which door hides that letter.';
+};
+
+/* ---------- snow, confetti, fireworks ---------- */
+const fit=cv=>{const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return [w,h]};
+let seen=true;const io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting});io.observe($('#scene'));
+const flakes=[[$('#s1'),90,1,2.4],[$('#s2'),26,2.2,4.4]].map(([cv,n,a,b])=>({cv,c:cv.getContext('2d'),f:Array.from({length:n},()=>({x:Math.random(),y:Math.random(),r:a+Math.random()*(b-a),p:Math.random()*6.3}))}));
+let last=0;
+const snowing=t=>{const dt=Math.min(50,t-last)/1000;last=t;
+ if(seen&&!$('#dlg').open)for(const {cv,c,f} of flakes){const [w,h]=fit(cv);c.clearRect(0,0,w,h);c.fillStyle='#fff';for(const q of f){q.y+=(12+q.r*13)*dt/h;q.p+=dt;if(q.y>1){q.y=0;q.x=Math.random()}c.globalAlpha=Math.min(1,q.y*7,(1-q.y)*7)*(.45+q.r*.09);c.beginPath();c.arc(((q.x+1)%1)*w+Math.sin(q.p)*13,q.y*h,q.r,0,6.3);c.fill()}}
+ if(!calm.matches)requestAnimationFrame(snowing)};
+requestAnimationFrame(snowing);
+const fx=(host,mode)=>{if(calm.matches)return;
+ const cv=document.createElement('canvas');cv.className='fx';cv.setAttribute('aria-hidden','true');host.append(cv);const c=cv.getContext('2d'),P=[];let t0=0,next=0,pt=0;
+ const step=t=>{if(!cv.isConnected||!$('#dlg').open)return;const [w,h]=fit(cv);if(!t0){t0=pt=t;if(mode==='confetti')for(let i=0;i<110;i++){const s=i%2;P.push({x:s?w:0,y:h*.75,vx:(s?-1:1)*(90+Math.random()*w*.75),vy:-260-Math.random()*h*.8,g:620,l:2.4,c:LC[i%4],r:4+Math.random()*5,a:Math.random()*6,k:1})}}
+  const dt=Math.min(40,t-pt)/1000;pt=t;
+  if(mode==='fireworks'&&t>next){next=t+650;const x=w*(.12+Math.random()*.76),y=h*(.12+Math.random()*.32),col=LC[Math.random()*4|0];for(let i=0;i<46;i++){const a=i/46*6.283,v=50+Math.random()*95;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:60,l:1.5,c:i%5?col:'#fff',r:2.2,a:0})}}
+  c.clearRect(0,0,w,h);
+  for(let i=P.length;i--;){const p=P[i];p.l-=dt;if(p.l<=0){P.splice(i,1);continue}p.vy+=p.g*dt;p.vx*=1-dt*.9;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=dt*7;c.globalAlpha=Math.min(1,p.l*1.4);c.fillStyle=p.c;if(p.k){c.save();c.translate(p.x,p.y);c.rotate(p.a);c.scale(1,Math.cos(p.a*1.3));c.fillRect(-p.r,-p.r*.6,p.r*2,p.r*1.2);c.restore()}else{c.beginPath();c.arc(p.x,p.y,p.r,0,6.3);c.fill()}}
+  if(mode==='confetti'&&!P.length){cv.remove();return}requestAnimationFrame(step)};requestAnimationFrame(step)};
+const lit=g=>{const b=$('#dlg .bulbs i:not(.y):not(.n)');if(b)b.className=g?'y':'n'};
+/* now and then somebody peeks out of a closed door */
+setInterval(()=>{if(calm.matches||!seen||document.hidden||$('#dlg').open)return;const l=document.querySelectorAll('.door:not(.open)');if(!l.length)return;const d=l[Math.random()*l.length|0];d.classList.add('peek');setTimeout(()=>d.classList.remove('peek'),1100)},2600);
+
+/* ---------- tasks ---------- */
+const dlg=$('#dlg');
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?]+$/,'').replace(/\s+/g,' ').trim();
+const kb=(cls,txt,extra='')=>`<button class="${cls}" data-k ${extra}>${txt}</button>`;
+const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
+const finish=(ratio,line)=>{
+ const n=P.n,st=ratio>=.9?3:ratio>=.6?2:1,was=cnt();
+ S.done[n]=Math.max(S.done[n]||0,st);save();paint();
+ $('#res')?.remove();
+ const left=T.map((_,i)=>i+1).filter(i=>!S.done[i]);
+ const r=el(`<div id="res" role="status"><div class="big">${L[n-1]}</div><div><div class="st" aria-label="${st} of 3 stars">${stars(st)}</div><p><b>${line}</b></p><p>Your letter is <b>${L[n-1]}</b>.</p></div><div class="row"></div></div>`);
+ const row=r.querySelector('.row'),add=(t,c,f)=>{const b=el(`<button class="${c}">${t}</button>`);b.onclick=f;row.append(b)};
+ if(left.length)add('Open another door','btn',()=>open(left[Math.floor(Math.random()*left.length)]));else add('Read the secret message','btn',finale);
+ add('Try again','btn alt',()=>open(n));add('Back to the calendar','btn alt',()=>dlg.close());
+ $('#task').append(r);
+ if(!play){r.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});fx(dlg,'confetti')}
+ if(!left.length&&was<24&&!play)row.firstChild.focus();
+};
+const score=(a,b)=>`${Number.isInteger(a)?a:a.toFixed(1)} out of ${b}.`+(a===b?' Perfect!':a/b>=.6?' Well done!':' Have another go when you are ready.');
+const TYPES={
+ quiz(d,box){
+  let left=d.q.length,ok=0;
+  if(d.x)box.append(el(`<div class="text">${d.x.map(p=>`<p>${p}</p>`).join('')}</div>`));
+  if(d.a){
+   const b=el(`<div class="text"><div class="row" style="margin:0"><button class="btn" id="play">Play the message</button><button class="btn alt" id="show" aria-expanded="false">Show the text</button></div><p hidden style="margin-top:12px">${d.a}</p></div>`),p=b.querySelector('p');
+   const show=v=>{p.hidden=!v;b.querySelector('#show').textContent=v?'Hide the text':'Show the text';b.querySelector('#show').setAttribute('aria-expanded',v)};
+   b.querySelector('#show').onclick=()=>show(p.hidden);
+   b.querySelector('#play').onclick=()=>{const y=window.speechSynthesis;if(!y||!window.SpeechSynthesisUtterance){show(true);return}
+    y.cancel();const u=new SpeechSynthesisUtterance(d.a);u.lang='en-GB';u.rate=.95;const v=y.getVoices().filter(v=>/^en/i.test(v.lang));u.voice=v.find(v=>/GB/i.test(v.lang))||v[0]||null;
+    let on=false;u.onstart=()=>on=true;u.onerror=e=>{if(!/cancel|interrupt/.test(e.error))show(true)};y.speak(u);setTimeout(()=>{if(!on&&dlg.open&&!y.speaking)show(true)},2500)};
+   box.append(b)}
+  d.q.forEach(([q,o,why],i)=>{
+   const e=el(`<div class="q"><p>${q.replace('___','<span aria-label="gap">_____</span>')}</p><div class="opts ch">${mix(o,P.n*10+i).map(t=>kb('o',t)).join('')}</div></div>`);
+   const bs=[...e.querySelectorAll('.o')];
+   bs.forEach(b=>b.onclick=()=>{const good=b.textContent===el(`<i>${o[0]}</i>`).textContent;bs.forEach(x=>{x.disabled=true;if(x.textContent===el(`<i>${o[0]}</i>`).textContent)x.classList.add('ok')});lit(good);if(good)ok++;else b.classList.add('no');
+    e.append(el(`<p class="why ${good?'':'bad'}"><b>${good?'Correct.':'Not quite.'}</b> ${why}</p>`));if(!--left)finish(ok/d.q.length,score(ok,d.q.length))});
+   box.append(e)})},
+ match(d,box){
+  let a=null,b=null,left=d.p.length,miss=0;
+  const N=d.p.length,e=el(`<div class="pairs"><div>${d.p.map((p,i)=>kb('o',p[0],`data-l="${i}"`)).join('')}</div><div>${mix(d.p.map((p,i)=>i),P.n+3).map(i=>kb('o',d.p[i][1],`data-r="${i}"`)).join('')}</div></div>`);
+  const pick=(x,side)=>{const cur=side?b:a;cur?.classList.remove('sel');if(cur===x){side?b=null:a=null;return}x.classList.add('sel');side?b=x:a=x;
+   if(!a||!b)return;const p=a,q=b;a=b=null;p.classList.remove('sel');q.classList.remove('sel');
+   if(p.dataset.l===q.dataset.r){[p,q].forEach(z=>{z.disabled=true;z.classList.add('ok')});lit(1);p.append(el(`<small lang="uk">${d.p[p.dataset.l][2]}</small>`));if(!--left)finish(Math.max(0,N-miss)/N,miss?`All matched, with ${miss} wrong ${miss===1?'try':'tries'} on the way.`:'All matched at the first try. Perfect!')}
+   else{miss++;[p,q].forEach(z=>{z.classList.remove('shake');void z.offsetWidth;z.classList.add('shake')})}};
+  e.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>pick(x,0));e.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>pick(x,1));box.append(e)},
+ fill(d,box){
+  d.q.forEach(([cue,s],i)=>{let g='';const h=s.replace(/\[(.+?)\]/,(_,a)=>{g=a;return `<input id="f${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${i+1}" style="width:${Math.max(...a.split('|').map(x=>x.length))+5}ch">`});
+   const e=el(`<div class="q fill">${cue?`<span class="cue">${cue}</span>`:''}<span>${h}</span></div>`);e.querySelector('input').dataset.a=g;box.append(e)});
+  const c=el(kb('btn','Check my answers'));
+  c.onclick=()=>{let ok=0;box.querySelectorAll('.fill input').forEach(x=>{const a=x.dataset.a.split('|'),g=a.some(y=>norm(y)===norm(x.value));x.readOnly=true;x.classList.add(g?'ok':'no');x.setAttribute('aria-invalid',!g);lit(g);if(g)ok++;else x.after(el(`<em>${a[0]}</em>`))});c.remove();finish(ok/d.q.length,score(ok,d.q.length))};
+  box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.fill input')){const a=[...box.querySelectorAll('.fill input')],n=a[a.indexOf(e.target)+1];n?n.focus():c.isConnected&&c.focus()}});
+  box.append(c)},
+ order(d,box){
+  let left=d.q.length,ok=0;
+  d.q.forEach((ans,i)=>{
+   const w=ans[0].split(' '),e=el(`<div class="q"><div class="line" aria-label="Your sentence"></div><div class="opts">${mix(w,P.n*5+i).map(t=>kb('o',t)).join('')}</div><div class="row"><button class="btn alt" data-k data-show>Show the answer</button></div></div>`);
+   const line=e.children[0],pool=e.children[1],sh=e.querySelector('[data-show]');let tries=0,note=null;
+   const end=(p,t)=>{ok+=p;lit(p);[...e.querySelectorAll('.o')].forEach(x=>{x.disabled=true});note?.remove();sh.parentNode.remove();e.append(el(`<p class="why ${p?'':'bad'}"><b>${t}</b>${p?'':' '+ans[0]}</p>`));if(!--left)finish(ok/d.q.length,score(ok,d.q.length))};
+   e.querySelectorAll('.o').forEach(b=>b.onclick=()=>{(b.parentNode===pool?line:pool).append(b);note?.remove();
+    if(pool.children.length)return;const s=[...line.children].map(x=>x.textContent).join(' ');
+    if(ans.includes(s)){[...line.children].forEach(x=>x.classList.add('ok'));end(tries?.5:1,'Correct.')}else{tries++;note=el('<p class="why bad" role="status"><b>Not quite.</b> Tap a word to take it back and try again.</p>');e.append(note)}});
+   sh.onclick=()=>end(0,'The answer:');box.append(e)})},
+ hunt(d,box){
+  let left=d.q.length,ok=0;
+  d.q.forEach(([s,w,why])=>{
+   const e=el(`<div class="q"><div class="toks">${s.split(' ').map(t=>kb('o',t)).join('')}</div></div>`),bs=[...e.querySelectorAll('.o')],bare=t=>t.replace(/[.,!?]/g,'');
+   bs.forEach(b=>b.onclick=()=>{const g=w.includes(bare(b.textContent));bs.forEach(x=>{x.disabled=true;if(bare(x.textContent)===w[0])x.classList.add(g?'ok':'no')});lit(g);if(g){ok++;b.classList.add('ok')}e.append(el(`<p class="why ${g?'':'bad'}"><b>${g?'Well spotted.':'It was “'+w[0]+'”.'}</b> <span>${why}</span></p>`));if(!--left)finish(ok/d.q.length,score(ok,d.q.length))});
+   box.append(e)})},
+ talk(d,box){
+  let i=0,sec=60;
+  const e=el(`<div><div class="card"><p></p><span></span></div><div class="row">${kb('btn','Next card')}<button class="btn alt" id="tm">Start 1 minute</button><span class="timer" role="timer">1:00</span></div><div class="say"><h3>Useful phrases</h3><ul>${d.u.map(u=>`<li>${u}</li>`).join('')}</ul></div><div class="row">${kb('btn alt',"We've finished talking")}</div></div>`);
+  const [next,done]=e.querySelectorAll('[data-k]'),tm=e.querySelector('#tm'),out=e.querySelector('.timer');
+  const draw=()=>{e.querySelector('.card p').textContent=d.c[i];e.querySelector('.card span').textContent=`Card ${i+1} of ${d.c.length}`;stop();sec=60;out.textContent='1:00';out.classList.remove('up');out.style.setProperty('--p',1);const cd=e.querySelector('.card');cd.classList.remove('flipin');void cd.offsetWidth;cd.classList.add('flipin')};
+  const stop=()=>{clearInterval(tick);tick=0;tm.textContent=sec&&sec<60?'Continue':'Start 1 minute'};
+  tm.onclick=()=>{if(tick){stop();return}if(!sec){sec=60;out.classList.remove('up')}tm.textContent='Pause';tick=setInterval(()=>{sec--;out.style.setProperty('--p',sec/60);out.textContent=`0:${String(sec).padStart(2,'0')}`;if(sec<=0){sec=0;stop();out.classList.add('up')}},1000)};
+  next.onclick=()=>{i=(i+1)%d.c.length;draw()};
+  done.onclick=()=>{stop();done.disabled=true;finish(1,'Great conversation!')};draw();box.append(e)},
+ write(d,box){
+  const e=el(`<div><label for="w-${d.id}" style="font-weight:800">Your text</label><textarea id="w-${d.id}"></textarea><p id="wc" aria-live="polite"></p><div class="say"><h3>Try to use</h3><ul>${d.u.map(u=>`<li>${u[0]}</li>`).join('')}</ul></div><div class="row">${kb('btn',"I've finished writing")}<button class="btn alt" id="cp">Copy my text</button>${kb('btn alt','Show an example')}</div></div>`);
+  const ta=e.querySelector('textarea'),[done,ex]=e.querySelectorAll('[data-k]'),lis=[...e.querySelectorAll('li')],cp=e.querySelector('#cp');
+  let n=0,used=0;
+  const up=()=>{const v=ta.value.replace(/[’‘]/g,"'");n=(v.match(/[\p{L}\d][\p{L}\d'-]*/gu)||[]).length;used=0;d.u.forEach((u,i)=>{const g=new RegExp(u[1],'i').test(v);used+=g;lis[i].classList.toggle('got',g)});e.querySelector('#wc').textContent=`${n} ${n===1?'word':'words'}`;done.disabled=cp.disabled=!n};
+  ta.value=S.draft[d.id]||'';ta.oninput=()=>{S.draft[d.id]=ta.value;save();up()};
+  cp.onclick=()=>{const say=t=>{cp.textContent=t;setTimeout(()=>cp.textContent='Copy my text',1800)};try{navigator.clipboard.writeText(ta.value).then(()=>say('Copied'),()=>{ta.select();say('Press Ctrl+C')})}catch(x){ta.select();say('Press Ctrl+C')}};
+  ex.onclick=()=>{ex.disabled=true;e.append(el(`<div class="text" style="margin-top:16px"><p>${d.x}</p></div>`))};
+  const min=d.id==='card'?50:80;
+  done.onclick=()=>{const g=(n>=min?1:0)+(used>=3?1:0);finish([.3,.7,1][g],g===2?'Lovely writing, with the phrases in place!':n<min?`${n} words so far. Aim for at least ${min}.`:'Good length. Try to fit in at least three of the phrases.')};
+  up();box.append(e)}
+};
+const quiet=()=>{clearInterval(tick);tick=0;try{speechSynthesis.cancel()}catch(e){}};
+const head=(c,h,small,t,s)=>`<div class="head ${c}">${h.draw('live',h.vb)}<div><small>${small}</small><h2 id="dt">${t}</h2><p>${s}</p></div><button aria-label="Close" id="cl">×</button></div><div id="task"></div>`;
+const open=(n,re)=>{
+ quiet();P=re||{n,log:[],val:{}};const d=T[n-1],h=H[d.h];
+ dlg.innerHTML=head(col(n-1).replace('c','h'),h,`Door ${n}. ${d.k}`,d.t,`${h.name}: “${d.s}”`);
+ const box=$('#task');dlg.classList.toggle('wide',!!d.x&&d.type==='quiz');box.classList.toggle('two',!!d.x&&d.type==='quiz');box.append(el(`<p class="how">${d.how}</p>`));if(d.q||d.p)box.append(el(`<div class="bulbs" aria-hidden="true">${'<i></i>'.repeat((d.q||d.p).length)}</div>`));TYPES[d.type](d,box);
+ $('#cl').onclick=()=>dlg.close();
+ const ks=[...box.querySelectorAll('[data-k]')];ks.forEach((b,i)=>b.dataset.k=i);
+ if(re){play=true;Object.entries(P.val).forEach(([i,v])=>{const x=document.getElementById(i);if(x)x.value=v});P.log.forEach(k=>ks[k]?.click());play=false}
+ if(!dlg.open)dlg.showModal();box.scrollTop=0;
+};
+const finale=()=>{quiet();P={n:0,log:[],val:{}};
+ dlg.innerHTML=head('h1',H[4],'All 24 doors','The secret message','Comet: “You did it! Every letter is in place.”');
+ $('#task').append(el(`<div><p class="wish">May the new year bring you joy!</p><p style="text-align:center">${Object.values(S.done).reduce((a,b)=>a+b,0)} of 72 stars collected.</p><div class="party">${H.map(h=>h.draw('live')).join('')}</div><div class="say"><h3>One last question to talk about</h3><p>“May the new year bring you joy” is a formal wish: may + subject + infinitive. What would you wish the person next to you? Make a sentence that starts with “May you…”.</p></div></div>`));
+ $('#cl').onclick=()=>dlg.close();dlg.classList.remove('wide');if(!dlg.open)dlg.showModal();fx($('#task .party'),'fireworks')};
+const swing=n=>{const b=$('#d'+n),q=b.getBoundingClientRect();b.classList.add('open');dlg.style.setProperty('--ox',q.left+q.width/2-innerWidth/2+'px');dlg.style.setProperty('--oy',q.top+q.height/2-innerHeight/2+'px');setTimeout(()=>{open(n);paint()},calm.matches?0:430)};
+dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return}const b=e.target.closest('[data-k]');if(b&&!play)P.log.push(+b.dataset.k)},true);
+dlg.addEventListener('input',e=>{if(e.target.id)P.val[e.target.id]=e.target.value});
+dlg.addEventListener('close',()=>{const n=P.n;quiet();P={n:0,log:[],val:{}};paint();if(n)$('#d'+n).focus({preventScroll:true})});
+document.addEventListener('click',e=>{const b=e.target.closest('.door,.chips button');if(b)swing(+b.dataset.n)});
+$('#rand').onclick=()=>{const l=T.map((_,i)=>i+1).filter(i=>!S.done[i]);l.length?swing(l[Math.floor(Math.random()*l.length)]):finale()};
+let sure=0;const rs=$('#reset');
+rs.onclick=()=>{if(!sure){rs.textContent='Close all the doors?';sure=setTimeout(()=>{sure=0;rs.textContent='Start again'},3500);return}clearTimeout(sure);sure=0;rs.textContent='Start again';S={done:{},draft:S.draft};save();paint()};
+paint();
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S,P}));
+const boot=d=>{if(d?.S?.done){S=d.S;save();paint()}if(d?.P?.n)open(d.P.n,d.P)};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
