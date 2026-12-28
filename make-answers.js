@@ -1,7 +1,7 @@
 // Builds yana/index.html (the answer key) from the tasks in index.html.
-// Run after changing the tasks: node make-answers.js
-const fs=require('fs'),path=require('path');
-const src=fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace(/\r\n/g,'\n');
+// Run after changing the tasks: node make-answers.js (B2) or node make-answers.js b1 (B1)
+const fs=require('fs'),path=require('path'),lv=process.argv[2]||'',dir=path.join(__dirname,lv),tag=lv?' '+lv.toUpperCase():'';
+const src=fs.readFileSync(path.join(dir,'index.html'),'utf8').replace(/\r\n/g,'\n');
 const cut=(a,b)=>{const i=src.indexOf(a),j=src.indexOf(b,i);if(i<0||j<0)throw Error('not found: '+a);return src.slice(i,j)};
 const js=cut('/* ---------- drawings','/* ---------- content')+cut('/* ---------- content','/* ---------- state');
 const {T,L,MSG,H}=new Function(js+';return {T,L,MSG,H}')();
@@ -21,7 +21,7 @@ const html=`<!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<title>Відповіді до адвент-календаря</title>
+<title>Відповіді до адвент-календаря${tag}</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#06191f">
@@ -62,7 +62,7 @@ del{color:#ffa3b0;font-weight:800;text-decoration-thickness:2px}
 </style>
 </head>
 <body>
-${defs}<header><div><div><h1>Відповіді до календаря</h1><p>Усі 24 дверцят. Таємне послання: <b lang="en">${MSG}</b>.</p><a class="btn" href="../">Відкрити календар</a></div>${H[1].draw()}${H[4].draw()}</div></header>
+${defs}<header><div><div><h1>Відповіді до календаря${tag}</h1><p>Усі 24 дверцят. Таємне послання: <b lang="en">${MSG}</b>.</p><a class="btn" href="../">Відкрити календар</a></div>${H[1].draw()}${H[4].draw()}</div></header>
 <nav aria-label="Дверцята"><div>${T.map((d,i)=>`<a href="#d${i+1}">${i+1}</a>`).join('')}</div></nav>
 <main>
 ${T.map((d,i)=>`<section id="d${i+1}"><div class="t"><b class="n">${i+1}</b><div lang="en"><h2>${d.t}</h2><span>${d.k}</span></div><b class="l" title="Літера послання">${L[i]}</b></div>
@@ -71,6 +71,6 @@ ${show[d.type](d)}</section>`).join('\n')}
 </body>
 </html>
 `;
-fs.mkdirSync(path.join(__dirname,'yana'),{recursive:true});
-fs.writeFileSync(path.join(__dirname,'yana','index.html'),html);
+fs.mkdirSync(path.join(dir,'yana'),{recursive:true});
+fs.writeFileSync(path.join(dir,'yana','index.html'),html);
 console.log(T.length+' doors, '+(html.match(/<mark>/g)||[]).length+' answers, '+(html.match(/<del>/g)||[]).length+' errors marked');
