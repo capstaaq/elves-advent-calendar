@@ -1,5 +1,5 @@
 // Builds yana/index.html (the answer key) from the tasks in index.html.
-// Run after changing the tasks: node make-answers.js (B2) or node make-answers.js b1 (B1)
+// Run after changing the tasks: node make-answers.js (B2) or node make-answers.js b1 (B1), node make-answers.js a2 (A2)
 const fs=require('fs'),path=require('path'),lv=process.argv[2]||'',dir=path.join(__dirname,lv),tag=lv?' '+lv.toUpperCase():'';
 const src=fs.readFileSync(path.join(dir,'index.html'),'utf8').replace(/\r\n/g,'\n');
 const cut=(a,b)=>{const i=src.indexOf(a),j=src.indexOf(b,i);if(i<0||j<0)throw Error('not found: '+a);return src.slice(i,j)};
